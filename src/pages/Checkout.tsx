@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { getDeviceId, storageGet, storageSet } from '../lib/device';
 import { avatarUrl } from '../lib/mc';
 import { isBedrockName, toBedrockName } from '../shared/mcName';
+import { formatMillions } from '../shared/pricing';
 import { createNowPaymentsInvoice, createStripeSession, redirectToPayment } from '../lib/payments';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
@@ -25,7 +26,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Page() {
   const { lines, quote: localQuote, discountCode, referralCode, clear, setDiscountCode, add, remove } = useCart();
-  const { config, currency, fmt, loading: storeLoading, productById } = useStore();
+  const { config, currency, fmt, loading: storeLoading, productById, products } = useStore();
   const { toast } = useToast();
   const nav = useNavigate();
 
@@ -147,6 +148,16 @@ export default function Page() {
   const lowestMin = methods.length ? Math.min(...methods.map((m) => m.minCents ?? 0)) : 0;
   const starterPack = productById('money-25m');
   const swapToPack = !!starterPack && lines.length > 0 && lines.every((l) => l.product.kind === 'money') && localQuote.totalCents < starterPack.priceCents;
+  // one-tap upgrade to the next bigger money pack – packs get cheaper per million
+  const cartMillions = lines.length > 0 && lines.every((l) => l.product.kind === 'money') ? lines.reduce((n, l) => n + l.qty * (l.product.moneyMillions ?? 1), 0) : 0;
+  const bigger = cartMillions > 0 && !belowAll ? products.filter((p) => p.kind === 'money' && !p.hidden && (p.moneyMillions ?? 0) > cartMillions).sort((a, b) => (a.moneyMillions ?? 0) - (b.moneyMillions ?? 0))[0] : undefined;
+  const upgradeCents = bigger ? bigger.priceCents - localQuote.subtotalCents : 0;
+  const upgrade = () => {
+    if (!bigger) return;
+    lines.forEach((l) => remove(l.productId));
+    add(bigger.id, 1, { silent: true, open: false });
+    track('click', `checkout › Upgrade to ${bigger.name}`);
+  };
   const fixSmallOrder = () => {
     if (!starterPack) return;
     if (swapToPack) lines.forEach((l) => remove(l.productId));
@@ -320,6 +331,18 @@ export default function Page() {
             <div className="co-sum-mobile">
               <OrderSummary quote={quote} live={sq.live} loading={sq.loading} feePercent={isFree ? undefined : method?.feePercent} feeName={method?.name} showEta={false} warnings={sq.live ? quote.warnings : undefined} />
             </div>
+          )}
+
+          {bigger && (
+            <button type="button" className="co-upgrade" onClick={upgrade}>
+              <span>
+                <strong>{upgradeCents <= 0 ? `${formatMillions(bigger.moneyMillions ?? 0)} costs ${upgradeCents < 0 ? 'less' : 'the same'}` : `Make it ${formatMillions(bigger.moneyMillions ?? 0)} for ${fmt(upgradeCents)} more`}</strong>
+                <small>
+                  {formatMillions(cartMillions)} → {formatMillions(bigger.moneyMillions ?? 0)} for {fmt(bigger.priceCents)}
+                </small>
+              </span>
+              <span className="co-upgrade-cta">Switch</span>
+            </button>
           )}
 
           {/* 1 – player */}

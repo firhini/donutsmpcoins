@@ -3,6 +3,7 @@ import type { CurrencyConfig, SiteSettings, SpendingTier } from '../../../shared
 import { Icon } from '../../ui/Icons';
 import { Field, MoneyInput, NumberInput, PercentInput, TextInput, Toggle } from '../Field';
 import { SectionCard, type SaveFn } from './SectionCard';
+import { isoToLocalInput, localInputToIso } from '../adminUtils';
 
 /* ───────── spending tiers ───────── */
 
@@ -90,10 +91,12 @@ interface RewardsDraft {
   welcomeCoupon: SiteSettings['welcomeCoupon'];
   cashback: SiteSettings['cashback'];
   firstOrderBonus: SiteSettings['firstOrderBonus'];
+  repeatBonus: SiteSettings['repeatBonus'];
+  bonusEvent: { enabled: boolean; label: string; percent: number; endsAtLocal: string };
 }
 
 export function RewardsSection({ settings, onSave }: { settings: SiteSettings; onSave: SaveFn }) {
-  const value: RewardsDraft = { referral: settings.referral, reviewRewardPercent: settings.reviewRewardPercent, welcomeCoupon: settings.welcomeCoupon, cashback: settings.cashback ?? { enabled: false, percent: 5 }, firstOrderBonus: settings.firstOrderBonus ?? { enabled: false, percent: 25 } };
+  const value: RewardsDraft = { referral: settings.referral, reviewRewardPercent: settings.reviewRewardPercent, welcomeCoupon: settings.welcomeCoupon, cashback: settings.cashback ?? { enabled: false, percent: 5 }, firstOrderBonus: settings.firstOrderBonus ?? { enabled: false, percent: 25 }, repeatBonus: settings.repeatBonus ?? { enabled: false, percent: 10 }, bonusEvent: { enabled: !!settings.bonusEvent?.enabled, label: settings.bonusEvent?.label ?? '', percent: settings.bonusEvent?.percent ?? 0, endsAtLocal: isoToLocalInput(settings.bonusEvent?.endsAt) } };
   return (
     <SectionCard<RewardsDraft>
       id="rewards"
@@ -105,6 +108,8 @@ export function RewardsSection({ settings, onSave }: { settings: SiteSettings; o
         referral: { enabled: d.referral.enabled, friendPercent: Math.max(0, Math.min(50, Math.round(d.referral.friendPercent))), referrerPercent: Math.max(0, Math.min(50, Math.round(d.referral.referrerPercent))) },
         reviewRewardPercent: Math.max(0, Math.min(50, Math.round(d.reviewRewardPercent ?? 0))),
         cashback: { enabled: d.cashback.enabled, percent: Math.max(0, Math.min(30, Math.round(d.cashback.percent ?? 0))) },
+        repeatBonus: { enabled: d.repeatBonus.enabled, percent: Math.max(0, Math.min(200, Math.round(d.repeatBonus.percent ?? 0))) },
+        bonusEvent: { enabled: d.bonusEvent.enabled, label: d.bonusEvent.label.trim() || 'Bonus', percent: Math.max(0, Math.min(200, Math.round(d.bonusEvent.percent ?? 0))), endsAt: localInputToIso(d.bonusEvent.endsAtLocal) ?? '' },
         firstOrderBonus: { enabled: d.firstOrderBonus.enabled, percent: Math.max(0, Math.min(200, Math.round(d.firstOrderBonus.percent ?? 0))) },
         welcomeCoupon: { enabled: d.welcomeCoupon.enabled, code: d.welcomeCoupon.code.trim().toUpperCase().replace(/\s+/g, '') || 'WELCOME5', percent: Math.max(1, Math.min(50, Math.round(d.welcomeCoupon.percent))) },
       })}
@@ -129,6 +134,20 @@ export function RewardsSection({ settings, onSave }: { settings: SiteSettings; o
             <Toggle checked={d.firstOrderBonus.enabled} onChange={(v) => set({ ...d, firstOrderBonus: { ...d.firstOrderBonus, enabled: v } })} label="First-order money bonus" />
             <Field label="Bonus millions" hint="Extra free money on a player's first paid money order (e.g. 25% → 100M + 25M). Added to the order as its own line." htmlFor="rw-bonus">
               <PercentInput id="rw-bonus" value={d.firstOrderBonus.percent} onChange={(v) => set({ ...d, firstOrderBonus: { ...d.firstOrderBonus, percent: v ?? 0 } })} />
+            </Field>
+            <Toggle checked={d.repeatBonus.enabled} onChange={(v) => set({ ...d, repeatBonus: { ...d.repeatBonus, enabled: v } })} label="Returning-player bonus" />
+            <Field label="Bonus millions" hint="On every money order after the first" htmlFor="rw-repeat">
+              <PercentInput id="rw-repeat" value={d.repeatBonus.percent} onChange={(v) => set({ ...d, repeatBonus: { ...d.repeatBonus, percent: v ?? 0 } })} />
+            </Field>
+            <Toggle checked={d.bonusEvent.enabled} onChange={(v) => set({ ...d, bonusEvent: { ...d.bonusEvent, enabled: v } })} label="Bonus event (everyone, time-limited)" />
+            <Field label="Event name" htmlFor="rw-ev-name">
+              <TextInput id="rw-ev-name" value={d.bonusEvent.label} onChange={(e) => set({ ...d, bonusEvent: { ...d.bonusEvent, label: e.target.value } })} />
+            </Field>
+            <Field label="Event bonus" hint="Over 30% some packs sell at a loss. The highest bonus counts, they never add up." htmlFor="rw-ev">
+              <PercentInput id="rw-ev" value={d.bonusEvent.percent} onChange={(v) => set({ ...d, bonusEvent: { ...d.bonusEvent, percent: v ?? 0 } })} />
+            </Field>
+            <Field label="Ends" hint="Your local time – empty = until you switch it off" htmlFor="rw-ev-end">
+              <TextInput id="rw-ev-end" type="datetime-local" value={d.bonusEvent.endsAtLocal} onChange={(e) => set({ ...d, bonusEvent: { ...d.bonusEvent, endsAtLocal: e.target.value } })} />
             </Field>
             <Field label="Review reward" hint="Coupon sent when you approve a review (0 = off)" htmlFor="rw-review">
               <PercentInput id="rw-review" value={d.reviewRewardPercent} onChange={(v) => set({ ...d, reviewRewardPercent: v })} />

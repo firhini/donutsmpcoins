@@ -28,38 +28,38 @@ export const products: Product[] = [
     tags: ['Fast', 'Popular'], image: '/img/products/money-1m.svg',
     shortDesc: 'Pick any amount – the quantity is the number of millions. Bulk prices kick in automatically.',
     description: 'In-game DonutSMP money paid directly to your balance with /pay. Choose the quantity in millions (e.g. 50 = 50M). The more you buy, the cheaper each million gets.',
-    bulkPricing: [{ minQty: 250, priceCents: 2 }],
+    bulkPricing: [{ minQty: 100, priceCents: 2 }],
     minQty: 1, maxQty: 5000,
   }),
   P({ id: 'money-10m', slug: '10m-money', name: '10M Money Pack', categoryId: 'money', kind: 'money', priceCents: 29, stock: null, moneyMillions: 10, image: '/img/products/money-10m.svg', tags: ['Fast'], sortOrder: 2, shortDesc: 'A quick 10 million to get going.' }),
   P({ id: 'money-25m', slug: '25m-money', name: '25M Money Pack', categoryId: 'money', kind: 'money', priceCents: 75, stock: null, moneyMillions: 25, image: '/img/products/money-25m.svg', tags: ['Fast'], sortOrder: 3, shortDesc: 'Enough to start a spawner farm.' }),
-  P({ id: 'money-50m', slug: '50m-money', name: '50M Money Pack', categoryId: 'money', kind: 'money', priceCents: 139, stock: null, moneyMillions: 50, image: '/img/products/money-50m.svg', tags: ['Fast', 'Best value'], sortOrder: 4, featured: true, shortDesc: 'Our most popular pack.' }),
-  P({ id: 'money-100m', slug: '100m-money', name: '100M Money Pack', categoryId: 'money', kind: 'money', priceCents: 249, stock: null, moneyMillions: 100, image: '/img/products/money-100m.svg', tags: ['Fast', 'Hot'], sortOrder: 5, shortDesc: 'A serious balance boost overnight.' }),
-  P({ id: 'money-250m', slug: '250m-money', name: '250M Money Pack', categoryId: 'money', kind: 'money', priceCents: 499, stock: null, moneyMillions: 250, image: '/img/products/money-250m.svg', tags: ['Fast'], sortOrder: 6 }),
-  P({ id: 'money-500m', slug: '500m-money', name: '500M Money Pack', categoryId: 'money', kind: 'money', priceCents: 949, stock: null, moneyMillions: 500, image: '/img/products/money-500m.svg', tags: ['Fast'], sortOrder: 7 }),
-  P({ id: 'money-1b', slug: '1b-money', name: '1B Money Pack', categoryId: 'money', kind: 'money', priceCents: 1799, stock: null, moneyMillions: 1000, image: '/img/products/money-1b.svg', tags: ['Fast', 'Whale'], sortOrder: 8, shortDesc: 'One billion. Yes, really.' }),
+  P({ id: 'money-50m', slug: '50m-money', name: '50M Money Pack', categoryId: 'money', kind: 'money', priceCents: 119, stock: null, moneyMillions: 50, image: '/img/products/money-50m.svg', tags: ['Fast', 'Best value'], sortOrder: 4, featured: true, shortDesc: 'Our most popular pack.' }),
+  P({ id: 'money-100m', slug: '100m-money', name: '100M Money Pack', categoryId: 'money', kind: 'money', priceCents: 199, stock: null, moneyMillions: 100, image: '/img/products/money-100m.svg', tags: ['Fast', 'Hot'], sortOrder: 5, shortDesc: 'A serious balance boost overnight.' }),
+  P({ id: 'money-250m', slug: '250m-money', name: '250M Money Pack', categoryId: 'money', kind: 'money', priceCents: 449, stock: null, moneyMillions: 250, image: '/img/products/money-250m.svg', tags: ['Fast'], sortOrder: 6 }),
+  P({ id: 'money-500m', slug: '500m-money', name: '500M Money Pack', categoryId: 'money', kind: 'money', priceCents: 849, stock: null, moneyMillions: 500, image: '/img/products/money-500m.svg', tags: ['Fast'], sortOrder: 7 }),
+  P({ id: 'money-1b', slug: '1b-money', name: '1B Money Pack', categoryId: 'money', kind: 'money', priceCents: 1649, stock: null, moneyMillions: 1000, image: '/img/products/money-1b.svg', tags: ['Fast', 'Whale'], sortOrder: 8, shortDesc: 'One billion. Yes, really.' }),
 
   // ───────────── SPAWNERS & ITEMS ─────────────
   P({
     id: 'skeleton-spawner', slug: 'skeleton-spawner', name: 'Skeleton Spawner', categoryId: 'spawners', kind: 'item',
-    priceCents: 89, stock: null, featured: true, tags: ['Fast', 'Popular'], image: '/img/products/skeleton-spawner.svg', sortOrder: 1,
+    priceCents: 69, stock: null, featured: true, tags: ['Fast', 'Popular'], image: '/img/products/skeleton-spawner.svg', sortOrder: 1,
     shortDesc: 'The classic "skelly" – bones and arrows collect inside, no mobs to kill.',
-    bulkPricing: [{ minQty: 25, priceCents: 84 }, { minQty: 50, priceCents: 79 }, { minQty: 100, priceCents: 74 }, { minQty: 250, priceCents: 69 }],
+    bulkPricing: [{ minQty: 25, priceCents: 65 }, { minQty: 50, priceCents: 59 }, { minQty: 100, priceCents: 55 }, { minQty: 250, priceCents: 49 }],
     maxQty: 2000,
   }),
-  P({ id: 'iron-golem-spawner', slug: 'iron-golem-spawner', name: 'Iron Golem Spawner', categoryId: 'spawners', kind: 'item', priceCents: 199, stock: null, tags: ['Fast'], image: '/img/products/iron-golem-spawner.svg', sortOrder: 2, shortDesc: 'Iron ingots straight into its storage – no golems to kill.', bulkPricing: [{ minQty: 25, priceCents: 189 }, { minQty: 100, priceCents: 174 }], maxQty: 2000 }),
-  P({ id: 'cow-spawner', slug: 'cow-spawner', name: 'Cow Spawner', categoryId: 'spawners', kind: 'item', priceCents: 499, stock: null, tags: ['New'], image: '/img/products/cow-spawner.svg', sortOrder: 3, shortDesc: 'Raw beef (no leather) straight into its storage – one of the priciest spawners we sell.', bulkPricing: [{ minQty: 10, priceCents: 469 }, { minQty: 50, priceCents: 439 }], maxQty: 500 }),
+  P({ id: 'iron-golem-spawner', slug: 'iron-golem-spawner', name: 'Iron Golem Spawner', categoryId: 'spawners', kind: 'item', priceCents: 149, stock: null, tags: ['Fast'], image: '/img/products/iron-golem-spawner.svg', sortOrder: 2, shortDesc: 'Iron ingots straight into its storage – no golems to kill.', bulkPricing: [{ minQty: 25, priceCents: 139 }, { minQty: 100, priceCents: 129 }], maxQty: 2000 }),
+  P({ id: 'cow-spawner', slug: 'cow-spawner', name: 'Cow Spawner', categoryId: 'spawners', kind: 'item', priceCents: 349, stock: null, tags: ['New'], image: '/img/products/cow-spawner.svg', sortOrder: 3, shortDesc: 'Raw beef (no leather) straight into its storage – one of the priciest spawners we sell.', bulkPricing: [{ minQty: 10, priceCents: 329 }, { minQty: 50, priceCents: 299 }], maxQty: 500 }),
   P({ id: 'zombie-spawner', slug: 'zombie-spawner', name: 'Zombie Spawner', categoryId: 'spawners', kind: 'item', priceCents: 39, stock: null, image: '/img/products/zombie-spawner.svg', sortOrder: 3, shortDesc: 'Our cheapest spawner – rotten flesh for villager trades.', bulkPricing: [{ minQty: 50, priceCents: 36 }], maxQty: 2000 }),
   P({ id: 'creeper-spawner', slug: 'creeper-spawner', name: 'Creeper Spawner', categoryId: 'spawners', kind: 'item', priceCents: 69, stock: null, image: '/img/products/creeper-spawner.svg', sortOrder: 4, shortDesc: 'Gunpowder for rockets – pairs well with an Elytra.', bulkPricing: [{ minQty: 25, priceCents: 65 }], maxQty: 1000 }),
   P({ id: 'blaze-spawner', slug: 'blaze-spawner', name: 'Blaze Spawner', categoryId: 'spawners', kind: 'item', priceCents: 89, stock: null, tags: ['New'], image: '/img/products/blaze-spawner.svg', sortOrder: 5, shortDesc: 'Blaze powder (not rods) for brewing – no blazes to fight.', bulkPricing: [{ minQty: 25, priceCents: 84 }], maxQty: 1000 }),
-  P({ id: 'elytra', slug: 'elytra', name: 'Elytra', categoryId: 'spawners', kind: 'item', priceCents: 2849, compareAtCents: 2999, stock: null, featured: true, tags: ['Hot'], image: '/img/products/elytra.svg', sortOrder: 6, shortDesc: 'Unbreaking III + Mending. Fly anywhere.', maxQty: 20 }),
+  P({ id: 'elytra', slug: 'elytra', name: 'Elytra', categoryId: 'spawners', kind: 'item', priceCents: 1999, stock: null, featured: true, tags: ['Hot'], image: '/img/products/elytra.svg', sortOrder: 6, shortDesc: 'Unbreaking III + Mending. Fly anywhere.', maxQty: 20 }),
   P({ id: 'shulker-box', slug: 'shulker-box', name: 'Shulker Box', categoryId: 'spawners', kind: 'item', priceCents: 29, stock: null, image: '/img/products/shulker-box.svg', sortOrder: 7, shortDesc: 'Empty shulker box – portable storage.', bulkPricing: [{ minQty: 27, priceCents: 25 }], maxQty: 500 }),
   P({ id: 'totem', slug: 'totem-of-undying', name: 'Totem of Undying', categoryId: 'spawners', kind: 'item', priceCents: 25, stock: null, image: '/img/products/totem.svg', sortOrder: 8, shortDesc: 'Cheat death. Buy a stack, thank us later.', bulkPricing: [{ minQty: 16, priceCents: 22 }, { minQty: 64, priceCents: 19 }], maxQty: 640 }),
 
   // ───────────── MYSTERY BOXES ─────────────
   // Every box must pay out clearly less than its price on average (tests/boxValue.test.ts).
   P({
-    id: 'coin-crate', slug: 'coin-crate', name: 'Coin Crate', categoryId: 'mystery', kind: 'box', priceCents: 199, stock: null, boxRolls: 1,
+    id: 'coin-crate', slug: 'coin-crate', name: 'Coin Crate', categoryId: 'mystery', kind: 'box', priceCents: 129, stock: null, boxRolls: 1,
     tags: ['Money only'], image: '/img/products/coin-crate.svg', sortOrder: 1, maxQty: 50,
     shortDesc: 'One money drop – 10M guaranteed, up to 250M.',
     contents: [
@@ -72,7 +72,7 @@ export const products: Product[] = [
     ],
   }),
   P({
-    id: 'spawner-crate', slug: 'spawner-crate', name: 'Spawner Crate', categoryId: 'mystery', kind: 'box', priceCents: 299, stock: null, boxRolls: 1,
+    id: 'spawner-crate', slug: 'spawner-crate', name: 'Spawner Crate', categoryId: 'mystery', kind: 'box', priceCents: 249, stock: null, boxRolls: 1,
     tags: ['Spawners'], image: '/img/products/spawner-crate.svg', sortOrder: 2, maxQty: 50,
     shortDesc: 'One spawner drop – zombies to iron golems, with a shot at a cow spawner or 10 skellies.',
     contents: [
@@ -87,7 +87,7 @@ export const products: Product[] = [
     ],
   }),
   P({
-    id: 'mystery-box', slug: 'mystery-box', name: 'Mystery Box', categoryId: 'mystery', kind: 'box', priceCents: 399, stock: null, boxRolls: 2,
+    id: 'mystery-box', slug: 'mystery-box', name: 'Mystery Box', categoryId: 'mystery', kind: 'box', priceCents: 349, stock: null, boxRolls: 2,
     featured: true, tags: ['Popular'], image: '/img/products/mystery-box.svg', sortOrder: 3, maxQty: 50,
     shortDesc: 'Two random drops – with a shot at netherite, a dragon head or an Elytra.',
     contents: [
@@ -120,7 +120,7 @@ export const products: Product[] = [
     ],
   }),
   P({
-    id: 'elytra-crate', slug: 'elytra-crate', name: 'Elytra Crate', categoryId: 'mystery', kind: 'box', priceCents: 799, stock: null, boxRolls: 1,
+    id: 'elytra-crate', slug: 'elytra-crate', name: 'Elytra Crate', categoryId: 'mystery', kind: 'box', priceCents: 699, stock: null, boxRolls: 1,
     tags: ['New', 'Hot'], image: '/img/products/elytra-crate.svg', sortOrder: 5, maxQty: 25,
     shortDesc: 'One drop with the best Elytra odds per dollar – about 1 in 12 crates.',
     contents: [
@@ -133,7 +133,7 @@ export const products: Product[] = [
     ],
   }),
   P({
-    id: 'elite-mystery-box', slug: 'elite-mystery-box', name: 'Elite Mystery Box', categoryId: 'mystery', kind: 'box', priceCents: 899, stock: null, boxRolls: 2,
+    id: 'elite-mystery-box', slug: 'elite-mystery-box', name: 'Elite Mystery Box', categoryId: 'mystery', kind: 'box', priceCents: 799, stock: null, boxRolls: 2,
     image: '/img/products/elite-mystery-box.svg', sortOrder: 6, maxQty: 50,
     shortDesc: 'Two drops from a stronger pool – netherite, iron golems, 100M or an Elytra.',
     contents: [
@@ -151,7 +151,7 @@ export const products: Product[] = [
     ],
   }),
   P({
-    id: 'mega-coin-crate', slug: 'mega-coin-crate', name: 'Mega Coin Crate', categoryId: 'mystery', kind: 'box', priceCents: 999, stock: null, boxRolls: 1,
+    id: 'mega-coin-crate', slug: 'mega-coin-crate', name: 'Mega Coin Crate', categoryId: 'mystery', kind: 'box', priceCents: 699, stock: null, boxRolls: 1,
     tags: ['New', 'Money only'], image: '/img/products/mega-coin-crate.svg', sortOrder: 7, maxQty: 25,
     shortDesc: 'One big money drop – 60M guaranteed, up to 1B.',
     contents: [
@@ -163,7 +163,7 @@ export const products: Product[] = [
     ],
   }),
   P({
-    id: 'god-mystery-box', slug: 'god-mystery-box', name: 'God Mystery Box', categoryId: 'mystery', kind: 'box', priceCents: 1999, stock: null, boxRolls: 3,
+    id: 'god-mystery-box', slug: 'god-mystery-box', name: 'God Mystery Box', categoryId: 'mystery', kind: 'box', priceCents: 1799, stock: null, boxRolls: 3,
     tags: ['Hot'], image: '/img/products/god-mystery-box.svg', sortOrder: 8, maxQty: 25,
     shortDesc: 'Three drops from the top pool – blaze spawners, netherite, 250M, dragon heads or an Elytra.',
     contents: [
@@ -250,27 +250,27 @@ export const products: Product[] = [
 
   // ───────────── BUNDLES ─────────────
   P({
-    id: 'starter-bundle', slug: 'starter-bundle', name: 'Starter Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 1349, stock: null, tags: ['Best value'], image: '/img/products/starter-bundle.svg', sortOrder: 1, maxQty: 20,
+    id: 'starter-bundle', slug: 'starter-bundle', name: 'Starter Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 1049, stock: null, tags: ['Best value'], image: '/img/products/starter-bundle.svg', sortOrder: 1, maxQty: 20,
     shortDesc: '20M + 15 Skeleton Spawners + Diamond Armor Shulker.',
     bundleItems: [{ productId: 'money-1m', quantity: 20 }, { productId: 'skeleton-spawner', quantity: 15 }, { productId: 'diamond-armor-shulker', quantity: 1 }],
   }),
   P({
-    id: 'spawner-farm-bundle', slug: 'spawner-farm-bundle', name: 'Spawner Farm Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 4599, stock: null, tags: ['New'], image: '/img/products/spawner-farm-bundle.svg', sortOrder: 2, maxQty: 20,
+    id: 'spawner-farm-bundle', slug: 'spawner-farm-bundle', name: 'Spawner Farm Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 3499, stock: null, tags: ['New'], image: '/img/products/spawner-farm-bundle.svg', sortOrder: 2, maxQty: 20,
     shortDesc: '64 Skeleton Spawners + 10M to build the farm.',
     bundleItems: [{ productId: 'skeleton-spawner', quantity: 64 }, { productId: 'money-1m', quantity: 10 }],
   }),
   P({
-    id: 'pro-bundle', slug: 'pro-bundle', name: 'Pro Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 4099, stock: null, tags: ['Popular'], image: '/img/products/pro-bundle.svg', sortOrder: 3, maxQty: 20,
+    id: 'pro-bundle', slug: 'pro-bundle', name: 'Pro Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 2899, stock: null, tags: ['Popular'], image: '/img/products/pro-bundle.svg', sortOrder: 3, maxQty: 20,
     shortDesc: '50M + 16 Skeleton Spawners + Elytra.',
     bundleItems: [{ productId: 'money-1m', quantity: 50 }, { productId: 'skeleton-spawner', quantity: 16 }, { productId: 'elytra', quantity: 1 }],
   }),
   P({
-    id: 'basehunter-bundle', slug: 'basehunter-bundle', name: 'Basehunter Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 3399, stock: null, image: '/img/products/basehunter-bundle.svg', sortOrder: 4, maxQty: 20,
+    id: 'basehunter-bundle', slug: 'basehunter-bundle', name: 'Basehunter Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 2499, stock: null, image: '/img/products/basehunter-bundle.svg', sortOrder: 4, maxQty: 20,
     shortDesc: '20M + Elytra + Amethyst Pickaxe + 16 Totems.',
     bundleItems: [{ productId: 'money-1m', quantity: 20 }, { productId: 'elytra', quantity: 1 }, { productId: 'amethyst-pickaxe', quantity: 1 }, { productId: 'totem', quantity: 16 }],
   }),
   P({
-    id: 'rich-bundle', slug: 'rich-bundle', name: 'Rich Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 5999, stock: null, tags: ['Whale'], image: '/img/products/rich-bundle.svg', sortOrder: 5, maxQty: 10,
+    id: 'rich-bundle', slug: 'rich-bundle', name: 'Rich Bundle', categoryId: 'bundles', kind: 'bundle', priceCents: 4799, stock: null, tags: ['Whale'], image: '/img/products/rich-bundle.svg', sortOrder: 5, maxQty: 10,
     shortDesc: '250M + God Mystery Box + Elytra + PvP Kit.',
     bundleItems: [{ productId: 'money-1m', quantity: 250 }, { productId: 'god-mystery-box', quantity: 1 }, { productId: 'elytra', quantity: 1 }, { productId: 'pvp-kit', quantity: 1 }],
   }),

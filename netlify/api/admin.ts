@@ -265,6 +265,13 @@ function validateSettingsPatch(body: unknown): Partial<SiteSettings> {
   if (isObj(cashback)) numField(cashback, 'percent', 'Cashback percent', 0, 30, true);
   const bonus = patch.firstOrderBonus;
   if (isObj(bonus)) numField(bonus, 'percent', 'First-order bonus percent', 0, 200, true);
+  const repeat = patch.repeatBonus;
+  if (isObj(repeat)) numField(repeat, 'percent', 'Returning-player bonus percent', 0, 200, true);
+  const event = patch.bonusEvent;
+  if (isObj(event)) {
+    numField(event, 'percent', 'Bonus event percent', 0, 200, true);
+    if (event.endsAt !== undefined && event.endsAt !== '' && !Number.isFinite(Date.parse(String(event.endsAt)))) throw new HttpError(400, 'Bonus event: invalid end date.', 'validation');
+  }
   const welcome = patch.welcomeCoupon;
   if (isObj(welcome)) {
     numField(welcome, 'percent', 'Welcome coupon percent', 0, 100, true);

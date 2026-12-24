@@ -1,3 +1,4 @@
+import { BonusNote } from './BonusNote';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../../shared/types';
@@ -101,6 +102,8 @@ export function ProductCard({ product, compact = false, eager = false }: { produ
             </span>
           )}
         </div>
+
+        {product.kind === 'money' && <BonusNote millions={qty * (product.moneyMillions ?? 1)} />}
 
         {millions && (
           <div className="pcard-calc" aria-live="polite">

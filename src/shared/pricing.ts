@@ -21,6 +21,31 @@ export function saleActive(sale: SaleSettings | undefined, now: Date = new Date(
   return true;
 }
 
+export interface MoneyBonus {
+  kind: 'event' | 'first' | 'repeat';
+  percent: number;
+  label: string;
+  endsAt?: string;
+}
+type BonusSettings = {
+  firstOrderBonus?: { enabled: boolean; percent: number };
+  repeatBonus?: { enabled: boolean; percent: number };
+  bonusEvent?: { enabled: boolean; label: string; percent: number; endsAt?: string };
+};
+
+/** Codes worth more than this replace the bonus money – both together would sell money below cost. */
+export const BONUS_MAX_COUPON_PERCENT = 10;
+
+/** The best free-money bonus a player gets right now. Bonuses never add up. */
+export function moneyBonusFor(s: BonusSettings, returning: boolean, now: Date = new Date()): MoneyBonus | null {
+  const list: MoneyBonus[] = [];
+  const own = returning ? s.repeatBonus : s.firstOrderBonus;
+  if (own?.enabled && own.percent > 0) list.push({ kind: returning ? 'repeat' : 'first', percent: own.percent, label: returning ? 'Welcome-back bonus' : 'First-order bonus' });
+  const e = s.bonusEvent;
+  if (e?.enabled && e.percent > 0 && !(e.endsAt && Date.parse(e.endsAt) <= now.getTime())) list.push({ kind: 'event', percent: e.percent, label: e.label?.trim() || 'Bonus', endsAt: e.endsAt });
+  return list.sort((a, b) => b.percent - a.percent)[0] ?? null;
+}
+
 const DAY_MS = 86_400_000;
 
 /** Today's deal (UTC day) from the rotation pool, or null when switched off/empty. */

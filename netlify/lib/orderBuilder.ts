@@ -5,7 +5,7 @@
  */
 import type { CartLineInput, Order, OrderItem, PaymentMethodConfig, Product, Quote } from '../../src/shared/types';
 import { dealUsed, releaseDeal, reserveDeal } from './dailyDeal';
-import { applyDailyDeal, applySale, computeQuote, dealOfTheDay } from '../../src/shared/pricing';
+import { applyDailyDeal, applySale, computeQuote, dealOfTheDay, BONUS_MAX_COUPON_PERCENT, moneyBonusFor } from '../../src/shared/pricing';
 import { getCatalog, getFullCatalog, decrementStock, restoreStock } from './catalog';
 import { getSettings, usablePaymentMethods, renderTemplate } from './settings';
 import { getCoupon, consumeCoupon, unconsumeCoupon, normalizeCode } from './coupons';
@@ -118,18 +118,23 @@ export async function serverQuote(input: ServerQuoteInput): Promise<{ quote: Quo
     quote.warnings = quote.warnings.filter((w) => w !== 'Unknown discount code.');
     quote.warnings.push(...welcomeWarnings);
   }
-  // first-order bonus: extra free millions on a new player's first paid money order
-  const bonus = settings.firstOrderBonus;
-  if (!input.includeHidden && bonus?.enabled && bonus.percent > 0) {
+  // free bonus millions on money: event, first order or returning player – the best one counts
+  if (!input.includeHidden) {
     const byId = new Map(products.map((p) => [p.id, p]));
     const millions = quote.lines.reduce((s, l) => {
       const p = byId.get(l.productId);
       return p?.kind === 'money' ? s + l.qty * (p.moneyMillions ?? 1) : s;
     }, 0);
-    const extra = Math.floor((millions * bonus.percent) / 100);
-    if (extra > 0 && !(username && (await hasPreviousPurchase(username)))) {
-      quote.bonusMillions = extra;
-      quote.bonusPercent = bonus.percent;
+    const bonus = millions > 0 ? moneyBonusFor(settings, !!username && (await hasPreviousPurchase(username))) : null;
+    const extra = bonus ? Math.floor((millions * bonus.percent) / 100) : 0;
+    if (bonus && extra > 0) {
+      if (quote.couponCode && coupon?.type === 'percent' && coupon.value > BONUS_MAX_COUPON_PERCENT) {
+        quote.warnings.push(`Codes over ${BONUS_MAX_COUPON_PERCENT}% replace the ${bonus.label.toLowerCase()} (+${extra}M free money). Remove the code to get the money instead.`);
+      } else {
+        quote.bonusMillions = extra;
+        quote.bonusPercent = bonus.percent;
+        quote.bonusLabel = bonus.label;
+      }
     }
   }
   return { quote, products };
@@ -185,7 +190,7 @@ function buildItems(quote: Quote, products: Product[]): OrderItem[] {
     const money = byId.get('money-1m');
     items.push({
       productId: money?.id ?? 'money-1m',
-      name: `First-order bonus (+${quote.bonusPercent ?? 0}%)`,
+      name: `${quote.bonusLabel ?? 'Bonus'} (+${quote.bonusPercent ?? 0}%)`,
       image: money?.image ?? '/img/products/money-1m.svg',
       kind: 'money',
       qty: quote.bonusMillions,

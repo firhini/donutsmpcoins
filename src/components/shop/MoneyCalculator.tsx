@@ -1,3 +1,4 @@
+import { BonusNote } from './BonusNote';
 import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatMillions, spendingTierFor } from '../../shared/pricing';
@@ -110,6 +111,7 @@ export function MoneyCalculator({ initial = 100, title = 'Money calculator' }: {
             {fmt(line.unitCents)} per 1M {line.bulk && <span className="badge badge-green">bulk rate</span>}
           </span>
         </div>
+        <BonusNote millions={line.qty} long />
         <ul className="calc-facts">
           <li>
             <Icon name="percent" size={14} />

@@ -153,6 +153,9 @@ export const defaultSettings: SiteSettings = {
   reviewRewardPercent: 5,
   welcomeCoupon: { enabled: true, code: 'WELCOME5', percent: 5 },
   firstOrderBonus: { enabled: true, percent: 25 },
+  repeatBonus: { enabled: true, percent: 10 },
+  // money costs ≈ 1¢ per 1M: 30% still leaves a profit on every pack after card fees, daily deals included
+  bonusEvent: { enabled: true, label: 'Winter bonus', percent: 30, endsAt: '2027-01-03T22:59:00Z' },
   cashback: { enabled: true, percent: 5 },
   // deal prices sit just above the in-game buying cost (≈ €8.50 per 1B coins); max 3 per player per day
   dailyDeal: {

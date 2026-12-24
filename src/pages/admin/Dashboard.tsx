@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { OrderIndexEntry } from '../../shared/types';
 import { Seo } from '../../components/ui/Seo';
 import { Icon } from '../../components/ui/Icons';
-import { getAnalytics, getDashboard, listOrders } from '../../lib/adminApi';
+import { getAnalytics, getDashboard, listOrders, patchOrder } from '../../lib/adminApi';
+import { useToast } from '../../context/ToastContext';
+import { ConfirmDialog, type ConfirmState } from '../../components/admin/ConfirmDialog';
 import { useAdminQuery } from '../../components/admin/hooks';
 import { Avatar, ErrorBlock, PageHead, Panel } from '../../components/admin/Bits';
 import { DataTable, type Column } from '../../components/admin/DataTable';
@@ -42,6 +45,26 @@ export default function Dashboard() {
   }, []);
 
   const today = useAdminQuery(() => getAnalytics(1), []);
+  const { toast } = useToast();
+  const [marking, setMarking] = useState(false);
+  const [confirm, setConfirm] = useState<ConfirmState | null>(null);
+  const markDelivered = async (ids: string[]) => {
+    setMarking(true);
+    let done = 0;
+    try {
+      // one after the other: each order also books cashback and updates the shared order index
+      for (const id of ids) {
+        await patchOrder(id, { status: 'delivered' });
+        done += 1;
+      }
+      toast(`${done} order${done === 1 ? '' : 's'} marked as delivered`, 'success');
+    } catch (err) {
+      toast(`${done} of ${ids.length} saved – ${(err as Error).message}`, 'error');
+    } finally {
+      setMarking(false);
+      void Promise.all([dash.reload(true), needs.reload(true)]);
+    }
+  };
   const d = dash.data;
   const loading = dash.loading && !d;
   /** tile text: "…" while loading, "—" when the API failed, otherwise the number */
@@ -88,13 +111,27 @@ export default function Dashboard() {
                   <Link to={`/admin/orders/${o.id}`} className="link">
                     {o.username}
                   </Link>{' '}
-                  – {usd(o.totalCents)} – {o.itemsSummary} – <strong>{relativeTime(o.createdAt)}</strong>
+                  – {usd(o.totalCents)} – {o.itemsSummary} – <strong>{relativeTime(o.createdAt)}</strong>{' '}
+                  <button type="button" className="btn btn-success btn-sm adm-overdue-btn" disabled={marking} onClick={() => void markDelivered([o.id])}>
+                    <Icon name="check" size={13} /> Delivered
+                  </button>
                 </li>
               ))}
             </ul>
+            {d!.overdue.length > 1 && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={marking}
+                onClick={() => setConfirm({ title: `Mark all ${d!.overdue.length} as delivered?`, message: 'Only do this if every player in the list really got their order. Customers see the new status and get their cashback.', confirmLabel: 'All delivered', onConfirm: () => markDelivered(d!.overdue.map((o) => o.id)) })}
+              >
+                {marking ? 'Saving…' : `All ${d!.overdue.length} are delivered`}
+              </button>
+            )}
           </div>
         </div>
       )}
+      <ConfirmDialog state={confirm} onClose={() => setConfirm(null)} busy={marking} />
 
       <div className="adm-tiles" aria-busy={loading}>
         <Tile label="Awaiting payment" icon="clock" tone="gold" value={num(d?.counts.awaiting)} to="/admin/orders?status=awaiting_payment" sub="not paid yet" />

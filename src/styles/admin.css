@@ -1699,3 +1699,11 @@ a.adm-tile:hover {
   display: grid;
   gap: 4px;
 }
+
+.adm-overdue-btn {
+  height: 26px;
+  padding: 0 8px;
+}
+.adm-overdue-list + .btn {
+  margin-top: 12px;
+}

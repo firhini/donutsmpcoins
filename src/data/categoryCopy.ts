@@ -36,17 +36,17 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
     metaDescription:
       'Buy DonutSMP money from $0.03 per 1M, down to $0.02 in bulk, or fixed packs from 10M to 1B. Paid to your balance with /pay by real staff within minutes.',
     intro:
-      'Buy DonutSMP money without the grind. Pick any amount in millions or grab a fixed pack from 10M to 1B, pay with PayPal, crypto or card, and our staff send the coins to your in-game balance with /pay. The base rate is $0.03 per 1M and drops automatically to $0.02 per 1M from 250M; the fixed packs are the same or a little cheaper still at round numbers. No bots, no account access – just your username, an order ID and a payment confirmation in chat.',
+      'Buy DonutSMP money without the grind. Pick any amount in millions or grab a fixed pack from 10M to 1B, pay with PayPal, crypto or card, and our staff send the coins to your in-game balance with /pay. The base rate is $0.03 per 1M and drops automatically to $0.02 per 1M from 100M; the fixed packs are the same or a little cheaper still at round numbers. No bots, no account access – just your username, an order ID and a payment confirmation in chat.',
     body: [
       'Money is the engine of the DonutSMP player economy. Spawners traded between players, netherite and totems on the auction house, buy orders and bounties are all priced in it, and /baltop is the server\'s scoreboard. Farming a few hundred million by hand takes days of grinding; ordering it takes a couple of minutes at checkout. Most customers buy money first and spawners second, because the money funds the farm that keeps paying afterwards.',
-      'Prices work two ways. The pick-your-amount product charges $0.03 per 1M and steps down to $0.02 from 250M – the lower rate applies to every million in the line, so 250M ($5.00) costs less than 200M. Fixed packs are a little cheaper still at their size: 50M is $1.39, 100M is $2.49, 250M is $4.99 and 1B is $17.99, which works out to about $0.018 per million.',
+      'Prices work two ways. The pick-your-amount product charges $0.03 per 1M and steps down to $0.02 from 100M – the lower rate applies to every million in the line, so 100M ($2.00) costs less than 80M ($2.40). Fixed packs are a little cheaper still at their size: 50M is $1.19, 100M is $1.99, 250M is $4.49 and 1B is $16.49, which works out to under $0.017 per million.',
       'On top of that, carts over $15 get 5% off, over $40 get 8% and over $100 get 12%, applied automatically. You can add one coupon per order – the welcome code when it is enabled, a daily spin prize or a referral discount – and store credit on top, including the 5% cashback every delivered order earns. The total discount is capped at 60%, which you only reach by stacking a big spin coupon on a large order.',
       'Delivery is manual. After you pay and report the reference, a member of our staff logs on to DonutSMP and runs /pay to the exact username on your order – usually within 5–30 minutes while we are online, as shown by our Discord status. You see the server\'s own confirmation in chat and the order page switches to delivered. Very large amounts may arrive in several payments to keep things discreet. Nothing is automated and nobody asks for your password.',
     ],
     faq: [
       {
         q: 'How much does DonutSMP money cost?',
-        a: '$0.03 per million for any amount and $0.02 per 1M from 250M upward. The fixed packs are the cheapest per million: 100M for $2.49, 500M for $9.49 and 1B for $17.99. Spending discounts of 5–12% come off on top of those prices.',
+        a: '$0.03 per million for any amount and $0.02 per 1M from 100M upward. The fixed packs are the cheapest per million: 100M for $1.99, 500M for $8.49 and 1B for $16.49. Spending discounts of 5–12% come off on top of those prices.',
       },
       {
         q: 'Do I need to be online to receive DonutSMP money?',
@@ -54,7 +54,7 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
       },
       {
         q: 'Can I buy an odd amount like 37M?',
-        a: 'Yes. On the pick-your-amount product the quantity is the number of millions, so 37 means 37M and costs 37 × $0.03 = $1.11. The bulk tier applies automatically once a line reaches 250M.',
+        a: 'Yes. On the pick-your-amount product the quantity is the number of millions, so 37 means 37M and costs 37 × $0.03 = $1.11. The bulk tier applies automatically once a line reaches 100M.',
       },
       {
         q: 'Is buying DonutSMP money against the rules?',
@@ -67,19 +67,19 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
   spawners: {
     seoTitle: 'DonutSMP Spawner Prices – Skeleton 18M Coins | DonutCoins',
     metaDescription:
-      'How much is a spawner on DonutSMP? Skeleton ~18M coins ($0.89 here), iron golem ~41M ($1.99), cow ~100M ($4.99). Handed over in-game by our staff.',
+      'How much is a spawner on DonutSMP? Skeleton ~18M coins ($0.69 here), iron golem ~41M ($1.49), cow ~100M ($3.49). Handed over in-game by our staff.',
     intro:
-      'Spawners are the best long-term buy on DonutSMP: a skeleton spawner keeps filling up with bones and arrows you can sell. This category has the six spawner types players actually use – skeleton, iron golem, cow, zombie, creeper and blaze – plus the items that go with them: the Elytra (Unbreaking III + Mending), shulker boxes and totems of undying. Spawner prices follow what they go for in our own deals: about 18M coins for a skeleton spawner, which costs $0.89 here (down to $0.69 at 250 or more), about 41M for an iron golem spawner and around 100M for a cow spawner – fan price trackers often list lower values. Since the June 2026 update the server no longer sells spawners, so every one changes hands between players. Everything is handed over in-game by our staff, usually within minutes.',
+      'Spawners are the best long-term buy on DonutSMP: a skeleton spawner keeps filling up with bones and arrows you can sell. This category has the six spawner types players actually use – skeleton, iron golem, cow, zombie, creeper and blaze – plus the items that go with them: the Elytra (Unbreaking III + Mending), shulker boxes and totems of undying. Spawner prices follow what they go for in our own deals: about 18M coins for a skeleton spawner, which costs $0.69 here (down to $0.49 at 250 or more), about 41M for an iron golem spawner and around 100M for a cow spawner – fan price trackers often list lower values. Since the June 2026 update the server no longer sells spawners, so every one changes hands between players. Everything is handed over in-game by our staff, usually within minutes.',
     body: [
       'A skeleton spawner is the DonutSMP standard for a reason. Spawners on this server do not spawn mobs: bones and arrows collect inside the block, you open it like a chest and sell the drops with /sell or on /orders, and Shift + right-click stacks more spawners of the same type into it. Iron golem spawners give iron ingots, cow spawners raw beef (no leather), zombies are the budget option, creepers turn into rocket fuel for your Elytra, and blaze spawners produce blaze powder for brewing.',
-      'Prices depend on quantity. Skeleton spawners are $0.89 each, $0.84 at 25+, $0.79 at 50+, $0.74 at 100+ and $0.69 at 250+. Iron golem spawners are $1.99 ($1.89 at 25+, $1.74 at 100+), cow spawners $4.99 ($4.69 at 10+, $4.39 at 50+), zombies $0.39 ($0.36 at 50+), creepers $0.69 ($0.65 at 25+) and blazes $0.89 ($0.84 at 25+). An Elytra is $28.49, a shulker box $0.29 and a totem of undying $0.25, with 64 totems at $0.19 each.',
+      'Prices depend on quantity. Skeleton spawners are $0.69 each, $0.65 at 25+, $0.59 at 50+, $0.55 at 100+ and $0.49 at 250+. Iron golem spawners are $1.49 ($1.39 at 25+, $1.29 at 100+), cow spawners $3.49 ($3.29 at 10+, $2.99 at 50+), zombies $0.39 ($0.36 at 50+), creepers $0.69 ($0.65 at 25+) and blazes $0.89 ($0.84 at 25+). An Elytra is $19.99, a shulker box $0.29 and a totem of undying $0.25, with 64 totems at $0.19 each.',
       'Items cannot be sent with a command, so delivery is a hand-off. Join DonutSMP with the username on your order, accept the teleport request from our delivery account and pick up the drop – spawners come in shulker boxes for larger orders. Make sure you have inventory space and are somewhere safe. Our staff do this manually, usually within 5–30 minutes while online, and the order page shows every step.',
-      'Watch the tier edges: 45 skeleton spawners cost $40.05 but 50 cost $39.50 – five more spawners for less money. The Spawner Farm Bundle pairs 64 skeleton spawners with 10M for the build, and the Pro Bundle adds an Elytra. Several separate stacks produce more than one giant stack, so spread big orders over a few blocks. Whether placed spawners can be picked back up is not clearly documented for the live server, and there are no land claims – choose a well-hidden spot before you place them.',
+      'Watch the tier edges: 24 skeleton spawners cost $16.56 but 25 cost $16.25 – one more spawner for less money. The Spawner Farm Bundle pairs 64 skeleton spawners with 10M for the build, and the Pro Bundle adds an Elytra. Several separate stacks produce more than one giant stack, so spread big orders over a few blocks. Whether placed spawners can be picked back up is not clearly documented for the live server, and there are no land claims – choose a well-hidden spot before you place them.',
     ],
     faq: [
       {
         q: 'How much is a skeleton spawner on DonutSMP?',
-        a: 'In our store a skeleton spawner is $0.89 – in line with the roughly 18M coins one goes for in our own deals (fan trackers often list less) – dropping to $0.84 at 25+, $0.79 at 50+, $0.74 at 100+ and $0.69 at 250+. A full 64-spawner room is therefore $50.56 at the 50+ tier, before the 8% spending discount for carts over $40.',
+        a: 'In our store a skeleton spawner is $0.69 – in line with the roughly 18M coins one goes for in our own deals (fan trackers often list less) – dropping to $0.65 at 25+, $0.59 at 50+, $0.55 at 100+ and $0.49 at 250+. A full 64-spawner room is therefore $37.76 at the 50+ tier, before the 5% spending discount for carts over $15.',
       },
       {
         q: 'How are spawners delivered?',
@@ -100,14 +100,14 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
   mystery: {
     seoTitle: 'DonutSMP Mystery Boxes – All 9 with Real Odds | DonutCoins',
     metaDescription:
-      'DonutSMP mystery boxes from $1.99 with public odds: Coin and Mega Coin Crates, Spawner, Netherite and Elytra Crates, Mystery, Elite, God and Legendary boxes.',
+      'DonutSMP mystery boxes from $1.29 with public odds: Coin and Mega Coin Crates, Spawner, Netherite and Elytra Crates, Mystery, Elite, God and Legendary boxes.',
     intro:
-      'Mystery boxes are the fun way to shop for DonutSMP loot: every box has a public drop table, the rolls happen on our server the moment you order, and the result is listed on your order page before it is handed over in-game. Nine boxes cover every budget – from the $1.99 Coin Crate that always pays between 10M and 250M to the $34.99 Legendary Crate with the best Elytra odds in the shop. The exact odds are shown under "What\'s inside?" on each box.',
+      'Mystery boxes are the fun way to shop for DonutSMP loot: every box has a public drop table, the rolls happen on our server the moment you order, and the result is listed on your order page before it is handed over in-game. Nine boxes cover every budget – from the $1.29 Coin Crate that always pays between 10M and 250M to the $34.99 Legendary Crate with the best Elytra odds in the shop. The exact odds are shown under "What\'s inside?" on each box.',
     body: [
       'Each line in a box has a weight; its chance on a single roll is that weight divided by the pool total. Boxes with several rolls draw without repeats, so a three-drop box always contains three different lines and the box-wide chance of any line is higher than the per-roll figure. There is no re-rolling and no hidden pool – what the page shows is what the server rolls.',
-      'The Coin Crate ($1.99) and Mega Coin Crate ($9.99) are money only. The Spawner, Netherite and Elytra Crates give a single themed drop – the Elytra Crate has about a 1 in 12 Elytra chance for $7.99. The Mystery Box ($3.99) and Elite Mystery Box ($8.99) give two drops, the God Mystery Box ($19.99) three.',
+      'The Coin Crate ($1.29) and Mega Coin Crate ($6.99) are money only. The Spawner, Netherite and Elytra Crates give a single themed drop – the Elytra Crate has about a 1 in 12 Elytra chance for $6.99. The Mystery Box ($3.49) and Elite Mystery Box ($7.99) give two drops, the God Mystery Box ($17.99) three.',
       'The Legendary Crate ($34.99) rolls three lines from our best pool of dragon heads, netherite blocks, blaze, iron golem and cow spawners, totems, a maxed netherite armor set, a mace, an Elytra and a 500M money line. All box contents are delivered like normal items – teleport, drop, done – and money lines are paid to your balance with /pay.',
-      'Boxes are for the thrill of the opening: every box always pays out, and every one has a jackpot line – an Elytra, a netherite block, a dragon head or up to 1B coins. The odds are public, so you know exactly what you are playing for. If you just want one specific item, buy it directly – an Elytra is $28.49 on its own.',
+      'Boxes are for the thrill of the opening: every box always pays out, and every one has a jackpot line – an Elytra, a netherite block, a dragon head or up to 1B coins. The odds are public, so you know exactly what you are playing for. If you just want one specific item, buy it directly – an Elytra is $19.99 on its own.',
     ],
     faq: [
       {
@@ -116,7 +116,7 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
       },
       {
         q: 'Which mystery box has the best Elytra odds?',
-        a: 'Per dollar, the Elytra Crate ($7.99) – about 1 in 12 crates. The Legendary Crate ($34.99) lands one in about 1 in 8, the God Mystery Box ($19.99) in about 1 in 27. If you want one for sure, buy the Elytra directly.',
+        a: 'Per dollar, the Elytra Crate ($6.99) – about 1 in 12 crates. The Legendary Crate ($34.99) lands one in about 1 in 8, the God Mystery Box ($17.99) in about 1 in 27. If you want one for sure, buy the Elytra directly.',
       },
       {
         q: 'Can I get the same item twice in one box?',
@@ -229,25 +229,25 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
 
   // ───────────── BUNDLES ─────────────
   bundles: {
-    seoTitle: 'DonutSMP Bundles – Starter Packs from $13.49 | DonutCoins',
+    seoTitle: 'DonutSMP Bundles – Starter Packs from $10.49 | DonutCoins',
     metaDescription:
-      'DonutSMP bundles delivered in-game: Starter Bundle with 20M, 15 skeleton spawners and diamond armor $13.49, Pro Bundle with Elytra, Rich Bundle with 250M.',
+      'DonutSMP bundles delivered in-game: Starter Bundle with 20M, 15 skeleton spawners and diamond armor $10.49, Pro Bundle with Elytra, Rich Bundle with 250M.',
     intro:
-      'Bundles are the fastest way to go from your first /rtp to a running farm on DonutSMP. Each one combines money, spawners and gear in a single order with one delivery: the Starter Bundle ($13.49) covers 20M, 15 skeleton spawners and a Diamond Armor Shulker; the Pro Bundle ($40.99) steps up to 50M, 16 spawners and an Elytra; the Rich Bundle ($59.99) brings 250M, a God Mystery Box, an Elytra and the full PvP Kit. Every item is listed before you buy.',
+      'Bundles are the fastest way to go from your first /rtp to a running farm on DonutSMP. Each one combines money, spawners and gear in a single order with one delivery: the Starter Bundle ($10.49) covers 20M, 15 skeleton spawners and a Diamond Armor Shulker; the Pro Bundle ($28.99) steps up to 50M, 16 spawners and an Elytra; the Rich Bundle ($47.99) brings 250M, a God Mystery Box, an Elytra and the full PvP Kit. Every item is listed before you buy.',
     body: [
-      'Bundles are for new players who do not want to research what a first farm needs, returning players after a break, and anyone gifting a friend a head start. The Starter Bundle is enough to place a small skeleton farm, sell the first drops and buy more spawners with the 20M; the Spawner Farm Bundle (64 skeleton spawners plus 10M, $45.99) is the one-order farm for players who already have a base.',
-      'Bundle pricing is easy to check because every bundle lists its exact contents. At current prices every bundle costs less than its parts bought as single products – the Starter Bundle by about $0.95, the Spawner Farm Bundle by about $4.87, the Pro Bundle by about $3.13 and the Rich Bundle by about $1.97 – and you get one order, one checkout and one handover instead of several lines. If you only want part of the list, the single listings are still the better buy.',
+      'Bundles are for new players who do not want to research what a first farm needs, returning players after a break, and anyone gifting a friend a head start. The Starter Bundle is enough to place a small skeleton farm, sell the first drops and buy more spawners with the 20M; the Spawner Farm Bundle (64 skeleton spawners plus 10M, $34.99) is the one-order farm for players who already have a base.',
+      'Bundle pricing is easy to check because every bundle lists its exact contents. At current prices every bundle costs less than its parts bought as single products – the Starter Bundle by about $0.95, the Spawner Farm Bundle by about $3.07, the Pro Bundle by about $3.23 and the Rich Bundle by about $2.97 – and you get one order, one checkout and one handover instead of several lines. If you only want part of the list, the single listings are still the better buy.',
       'Bundles are delivered in two parts because money and items travel differently: the money is paid with /pay to your balance, and the items are handed over through a teleport and drop, in shulkers where needed. Both happen in the same session, usually within 5–30 minutes while our staff are online. The order page lists every component, including the rolled contents of the God Mystery Box in the Rich Bundle.',
       'Discounts stack on bundles like on everything else: carts over $15 get 5% off, over $40 get 8% and over $100 get 12%, plus one coupon and any store credit. Buying is at your own risk under DonutSMP\'s rules on real-money trading – we deliver with normal player actions and keep it low-key, but enforcement is the server\'s call, and we are not affiliated with DonutSMP or Mojang.',
     ],
     faq: [
       {
         q: 'Which DonutSMP bundle should a new player buy?',
-        a: 'The Starter Bundle ($13.49): 20M to spend on /ah and buy orders, 15 skeleton spawners for a first farm and six diamond armor sets so dying is not expensive. Once the farm earns, upgrade with single spawners or the Pro Bundle.',
+        a: 'The Starter Bundle ($10.49): 20M to spend on /ah and buy orders, 15 skeleton spawners for a first farm and six diamond armor sets so dying is not expensive. Once the farm earns, upgrade with single spawners or the Pro Bundle.',
       },
       {
         q: 'Are bundles cheaper than buying the items separately?',
-        a: 'Yes, at current prices. Each bundle costs less than its parts bought as single products at their bulk tiers – from about $0.95 less for the Starter Bundle to about $4.87 less for the Spawner Farm Bundle – and everything comes in one order and one handover. If you only want part of a bundle, buy the single products instead.',
+        a: 'Yes, at current prices. Each bundle costs less than its parts bought as single products at their bulk tiers – from about $0.95 less for the Starter Bundle to about $3.91 less for the Basehunter Bundle – and everything comes in one order and one handover. If you only want part of a bundle, buy the single products instead.',
       },
       {
         q: 'Can I swap an item in a bundle?',
@@ -271,7 +271,7 @@ export const categoryCopy: Record<CategoryId, CategoryCopy> = {
       'Building hidden takes hours of digging, and the first mistake is usually fatal. A pre-made base skips the exposed phase – you travel to the coordinates, secure what needs securing and start using the farm the same evening. Bases are placed far from the busiest /rtp areas and away from the routes base hunters usually cover, and each one is sold to a single buyer and then removed from the store.',
       'The Starter Base has a storage room with chests, a crop or mob farm and a spawner room ready for the spawners you bring; the Loaded Base comes with stocked storage and a spawner farm already running. The product page states what the storage holds at the time of listing. We do not promise loot beyond that description, and nothing is added after the sale.',
       'Delivery works differently from items. After payment our staff open a Discord ticket with you, send the coordinates and, if you want, meet you there once. From that moment the base is yours – we leave and do not return. A base is a location, not an item: it can be found, raided or griefed by other players, and DonutSMP\'s rules on real-money trading apply as with everything we sell.',
-      'Change what you can when you move in – rebuild the entrance, move the storage – so the layout no longer matches what the builder knew; DonutSMP has no land claims, so that is your real protection. Bring your own spawners (skeleton spawners are $0.69–$0.89 each) to fill the spawner room, and keep valuables in an Ender Chest until you trust the spot. If both bases show sold out, ask on Discord for the next batch.',
+      'Change what you can when you move in – rebuild the entrance, move the storage – so the layout no longer matches what the builder knew; DonutSMP has no land claims, so that is your real protection. Bring your own spawners (skeleton spawners are $0.49–$0.69 each) to fill the spawner room, and keep valuables in an Ender Chest until you trust the spot. If both bases show sold out, ask on Discord for the next batch.',
     ],
     faq: [
       {
@@ -302,8 +302,8 @@ export const shopCopy: CategoryCopy = {
   intro:
     'DonutCoins is a shop for DonutSMP players who would rather play than grind. Browse eight categories – money, spawners and items, mystery boxes, investments, armor, tools and weapons, bundles and bases – with live prices in USD and estimates in your own currency. Everything is delivered in-game by our staff, by hand, usually within 5–30 minutes while we are online. Prices drop automatically with quantity, carts over $15 get an extra 5–12% off, delivered orders earn 5% back as store credit, and the daily spin hands out coupons and free coins.',
   body: [
-    'Start with money if you are new – 1M is $0.03 and the rate falls to $0.02 per million on big orders, with fixed packs from 10M ($0.29) to 1B ($17.99). Spawners are the second most popular buy, priced at what they go for in our own deals: skeleton spawners from $0.69 at 250+, iron golems from $1.74 and cow spawners from $4.39, plus zombies, creepers and blazes. The spawners category also holds the Elytra ($28.49), shulker boxes and totems of undying.',
-    'For gear, the armor category has a full god netherite set for $4.99 and a Diamond Armor Shulker with six sets for $0.49; tools and weapons start at $0.89 for a God Bow and include the Mace and the DonutSMP Amethyst Pickaxe. Mystery boxes run from the $1.99 Coin Crate to the $34.99 Legendary Crate, all with public odds. Investments cover netherite, nether stars, enchanted golden apples and dragon heads.',
+    'Start with money if you are new – 1M is $0.03 and the rate falls to $0.02 per million on big orders, with fixed packs from 10M ($0.29) to 1B ($16.49). Spawners are the second most popular buy, priced at what they go for in our own deals: skeleton spawners from $0.49 at 250+, iron golems from $1.29 and cow spawners from $2.99, plus zombies, creepers and blazes. The spawners category also holds the Elytra ($19.99), shulker boxes and totems of undying.',
+    'For gear, the armor category has a full god netherite set for $4.99 and a Diamond Armor Shulker with six sets for $0.49; tools and weapons start at $0.89 for a God Bow and include the Mace and the DonutSMP Amethyst Pickaxe. Mystery boxes run from the $1.29 Coin Crate to the $34.99 Legendary Crate, all with public odds. Investments cover netherite, nether stars, enchanted golden apples and dragon heads.',
     'Ordering takes a minute: add to cart, enter your exact in-game name – Java names are checked against Mojang, Bedrock players pick Bedrock and type their gamertag – choose PayPal, crypto or card where enabled, and report your payment reference on the order page. A member of our staff then pays money with /pay and hands items over through a teleport. Track any order at /track with its ID; no account is needed.',
     'Two things we say on every page: DonutCoins is an independent, player-run store, not affiliated with DonutSMP, Mojang or Microsoft, and DonutSMP\'s rules prohibit real-money trading – we deliver with normal player actions and keep it discreet, but buying is your own responsibility. If you want to test us first, start with a small order; the refund policy covers non-delivery in full.',
   ],

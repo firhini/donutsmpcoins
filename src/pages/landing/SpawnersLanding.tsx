@@ -191,7 +191,7 @@ export default function SpawnersLanding() {
       {crates.length > 0 && (
         <>
           <p style={{ marginTop: 24 }}>
-            Prefer a gamble? Some mystery boxes roll spawners with a chance at rare types for far less than the fixed price. Every box shows its exact odds before you buy:
+            Prefer a gamble? Some mystery boxes roll spawners with a chance at rare types for less than the fixed price. Every box shows its exact odds before you buy:
           </p>
           <ProductGrid products={crates} columns={2} compact />
         </>

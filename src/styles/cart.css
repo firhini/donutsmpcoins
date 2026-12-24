@@ -2858,3 +2858,34 @@
 .od-declined {
   margin: 0 0 16px;
 }
+
+.co-upgrade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--text-1);
+  background: #26210f;
+  border: 2px solid var(--gold-400);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.co-upgrade strong {
+  display: block;
+}
+.co-upgrade small {
+  color: var(--text-2);
+}
+.co-upgrade-cta {
+  flex: none;
+  font-weight: 800;
+  color: var(--text-inverse);
+  background: var(--gold-400);
+  padding: 7px 12px;
+  border-radius: 6px;
+}

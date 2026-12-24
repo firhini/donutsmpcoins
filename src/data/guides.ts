@@ -63,7 +63,7 @@ const raw: GuideInput[] = [
         heading: 'Method 1: Spawner farms – the reliable grind',
         paragraphs: [
           'Spawners are the backbone of the DonutSMP economy, but they do not work like vanilla ones: no mobs spawn. A skeleton spawner fills an internal storage with bones and arrows, which you open like a chest and sell with `/sell` or into player orders for bones. One spawner’s output is pocket change; dozens stacked into a few blocks (sneak and right-click to stack) are a steady income with no kill room and no mob farm to build.',
-          'Since the June 2026 update no new spawners enter the game – the server stopped selling them – so the only way to get one is from another player: a direct trade in-game, or a store like {{store}} where a [Skeleton Spawner](/product/skeleton-spawner) is $0.89 each and drops to $0.69 at 250+. We price it on what we see skellies trade for in our own deals – about 18M coins – but prices vary and public trackers often show different numbers. Iron golem spawners ($1.99) produce iron ingots, which sell well and never go out of fashion; blaze spawners ($0.89) produce blaze powder for brewing.',
+          'Since the June 2026 update no new spawners enter the game – the server stopped selling them – so the only way to get one is from another player: a direct trade in-game, or a store like {{store}} where a [Skeleton Spawner](/product/skeleton-spawner) is $0.69 each and drops to $0.49 at 250+. We price it on what we see skellies trade for in our own deals – about 18M coins – but prices vary and public trackers often show different numbers. Iron golem spawners ($1.49) produce iron ingots, which sell well and never go out of fashion; blaze spawners ($0.89) produce blaze powder for brewing.',
           'The main cost is not the spawners – it is building a base that does not get found, because there are no claims to protect it. Keep the farm small at first, expand with the profit, and read our [spawners guide](/guides/donutsmp-spawners-guide) for the payback math.',
         ],
       },
@@ -97,7 +97,7 @@ const raw: GuideInput[] = [
         heading: 'Method 5: Just buy it – what DonutSMP money costs',
         paragraphs: [
           'Every method above costs time – anywhere from a few hours for a crop farm to weeks for a serious spawner setup. If you would rather spend the evening playing, buying DonutSMP money is the shortcut, and the prices are smaller than most people expect.',
-          'At {{store}} the pick-your-amount option starts at **$0.03 per 1M** and drops automatically with volume: $0.02 from 250M. Fixed packs are a little cheaper for round amounts – a [50M pack](/product/50m-money) is $1.39 (just under $0.028 per million), [100M](/product/100m-money) is $2.49 and [1B](/product/1b-money) is $17.99. On top of that, carts over $15 get 5% off, over $40 get 8% and over $100 get 12%, and 5% of every delivered order comes back as store credit.',
+          'At {{store}} the pick-your-amount option starts at **$0.03 per 1M** and drops automatically with volume: $0.02 from 100M. Fixed packs are a little cheaper for round amounts – a [50M pack](/product/50m-money) is $1.19 (just under $0.024 per million), [100M](/product/100m-money) is $1.99 and [1B](/product/1b-money) is $16.49. On top of that, carts over $15 get 5% off, over $40 get 8% and over $100 get 12%, and 5% of every delivered order comes back as store credit.',
           'Delivery is done by hand: a member of our staff logs in and runs `/pay` to the username on your order. {{eta}} There is no bot and no automation – slower in theory, more reliable in practice, because nothing breaks at 3am. You can follow the status on your order page.',
           'Two honest notes. DonutSMP’s rules prohibit trading in-game money for real currency; enforcement is the server’s decision, has included permanent bans and wipes, and buying is your own responsibility. And {{store}} is an independent player-run store, not affiliated with DonutSMP, Mojang or Microsoft.',
         ],
@@ -123,7 +123,7 @@ const raw: GuideInput[] = [
       },
       {
         q: 'How much is 1M DonutSMP money worth in real money?',
-        a: 'At {{store}} it is $0.03 for a single million and $0.02 per million from 250M on the flexible listing. Fixed packs are a little cheaper – a 100M pack works out to just under $0.025 per million and the 1B pack to about $0.018.',
+        a: 'At {{store}} it is $0.03 for a single million and $0.02 per million from 100M on the flexible listing. Fixed packs are a little cheaper – a 100M pack works out to just under $0.02 per million and the 1B pack to under $0.017.',
       },
       {
         q: 'Can I get banned for buying DonutSMP money?',
@@ -147,7 +147,7 @@ const raw: GuideInput[] = [
     title: 'DonutSMP Spawners Explained: Skeleton, Iron Golem, Cow, Blaze & More',
     seoTitle: 'DonutSMP Spawners Guide – Types, Prices & Farms | {{store}}',
     metaDescription:
-      'What every DonutSMP spawner produces, what it costs (skeleton spawners from $0.69 in bulk), how stacking works, payback math and safe placement.',
+      'What every DonutSMP spawner produces, what it costs (skeleton spawners from $0.49 in bulk), how stacking works, payback math and safe placement.',
     intro:
       'Spawners are how money gets made on DonutSMP. Everything else – flipping, hunting, trading – moves money that somebody’s spawner farm created first. This guide explains what each spawner type actually produces, what it costs in our store, how the payback math works and where to put a farm so you get to keep it.',
     sections: [
@@ -162,21 +162,21 @@ const raw: GuideInput[] = [
         heading: 'Skeleton spawners – the default choice',
         paragraphs: [
           'The skeleton spawner is the DonutSMP workhorse. It fills its storage with bones and arrows, and bones are in steady demand on `/orders`, so the output always sells. There is nothing to build: no dark room, no water streams, no kill chamber – a hidden room with your stacks and a chest is enough. Because almost every rich player owns skellies, there is always a buyer when you want to sell the spawners back.',
-          'In our store a [Skeleton Spawner](/product/skeleton-spawner) is **$0.89** on its own, $0.84 from 25, $0.79 from 50, $0.74 from 100 and $0.69 from 250 spawners – in line with the roughly 18M coins we see skellies trade for in our own deals (prices vary, and public trackers often show different figures). A full 64-spawner room is $50.56 at the 50+ rate, or you can take the [Spawner Farm Bundle](/product/spawner-farm-bundle) – 64 skellies plus 10M for building materials – at $45.99.',
+          'In our store a [Skeleton Spawner](/product/skeleton-spawner) is **$0.69** on its own, $0.65 from 25, $0.59 from 50, $0.55 from 100 and $0.49 from 250 spawners – in line with the roughly 18M coins we see skellies trade for in our own deals (prices vary, and public trackers often show different figures). A full 64-spawner room is $37.76 at the 50+ rate, or you can take the [Spawner Farm Bundle](/product/spawner-farm-bundle) – 64 skellies plus 10M for building materials – at $34.99.',
         ],
       },
       {
         heading: 'Iron golem spawners',
         paragraphs: [
           'An iron golem spawner fills its storage with iron ingots – no golems appear, so there is no 100-health mob to kill and no lava blade to build. Iron is the most useful bulk resource in the game – hoppers, rails, anvils, armor – and it sells consistently because other players always need it.',
-          'An [Iron Golem Spawner](/product/iron-golem-spawner) is $1.99 each, $1.89 from 25 and $1.74 from 100, matching the roughly 41M coins we see in our own trading (prices vary). They also sit in the Elite Mystery Box and Legendary Crate pools if you prefer a gamble.',
+          'An [Iron Golem Spawner](/product/iron-golem-spawner) is $1.49 each, $1.39 from 25 and $1.29 from 100, matching the roughly 41M coins we see in our own trading (prices vary). They also sit in the Elite Mystery Box and Legendary Crate pools if you prefer a gamble.',
         ],
       },
       {
         heading: 'Cow spawners – the premium pick',
         paragraphs: [
           'A cow spawner fills its storage with raw beef – **no leather**, according to the community wikis, so leather still has to come from a vanilla cow pen. Beef is a food supply you never have to think about again, and it sells through `/sell` and player orders. No cows spawn, so there is no pen, no lighting and no kill system to build.',
-          'A [Cow Spawner](/product/cow-spawner) is one of the most sought-after spawners we trade – in our own deals it goes for around 100M coins, though prices vary – and costs $4.99 here, $4.69 from 10 and $4.39 from 50. It is also the epic line of the [Spawner Crate](/product/spawner-crate) and sits in the Legendary Crate pool.',
+          'A [Cow Spawner](/product/cow-spawner) is one of the most sought-after spawners we trade – in our own deals it goes for around 100M coins, though prices vary – and costs $3.49 here, $3.29 from 10 and $2.99 from 50. It is also the epic line of the [Spawner Crate](/product/spawner-crate) and sits in the Legendary Crate pool.',
         ],
       },
       {
@@ -190,7 +190,7 @@ const raw: GuideInput[] = [
       {
         heading: 'Payback math: when does a spawner pay for itself?',
         paragraphs: [
-          'In real-money terms the comparison is simple, because our spawner prices follow the in-game value. A skeleton spawner is $0.89 and in our own trading a skelly goes for about 18M coins – while 18M money costs $0.54 at our $0.03 base rate. An iron golem spawner ($1.99) matches about 41M coins and a cow spawner ($4.99) around 100M in the same deals – prices vary, so treat these as our observations, not official values. Buying the money and paying a player yourself is therefore cheaper if you can find a seller, while buying the spawner saves the search; either way, the spawner has paid for itself once its drops have sold for more than its coin value – about 18M for a skelly. Whether that happens depends on sell prices and how long you keep the farm running.',
+          'In real-money terms the comparison is simple, because our spawner prices follow the in-game value. A skeleton spawner is $0.69 and in our own trading a skelly goes for about 18M coins – while 18M money costs $0.54 at our $0.03 base rate. An iron golem spawner ($1.49) matches about 41M coins and a cow spawner ($3.49) around 100M in the same deals – prices vary, so treat these as our observations, not official values. Buying the money and paying a player yourself is therefore cheaper if you can find a seller, while buying the spawner saves the search; either way, the spawner has paid for itself once its drops have sold for more than its coin value – about 18M for a skelly. Whether that happens depends on sell prices and how long you keep the farm running.',
           'In in-game terms, compare what players currently pay for a spawner with what one spawner’s drops sell for per day through `/sell` or `/orders`. Base prices change with updates, so we will not quote one here; run a single spawner for a day, sell the output and divide its coin value by that number – the result is how many days it needs to earn itself back.',
         ],
         list: [
@@ -221,7 +221,7 @@ const raw: GuideInput[] = [
       },
       {
         q: 'How many skeleton spawners do I need for a good farm?',
-        a: 'Anything from 16 upwards is a real farm. 64 is the classic room size, and from 50 spawners the bulk price drops to $0.79. Because output per stack has diminishing returns, spread large counts over several separate stacks.',
+        a: 'Anything from 16 upwards is a real farm. 64 is the classic room size, and from 50 spawners the bulk price drops to $0.59. Because output per stack has diminishing returns, spread large counts over several separate stacks.',
       },
       {
         q: 'Can spawners be stolen?',
@@ -354,33 +354,33 @@ const raw: GuideInput[] = [
         ],
       },
       {
-        heading: 'Money crates – Coin Crate $1.99 and Mega Coin Crate $9.99',
+        heading: 'Money crates – Coin Crate $1.29 and Mega Coin Crate $6.99',
         paragraphs: [
           'The [Coin Crate](/product/coin-crate) is one money drop: 10M guaranteed, with 15M in about one crate in four, 25M in one in eight, 50M in one in 20, 100M in one in 25 and a 250M jackpot in roughly one in a hundred. The [Mega Coin Crate](/product/mega-coin-crate) is the big version: 60M guaranteed, 100M in about one crate in four, 200M in one in ten, 500M in one in 25 and a 1B jackpot in roughly one in a hundred.',
-          'On average both pay far less than the same money bought as a [money pack](/donutsmp-money) – a Coin Crate averages about 21M (the 25M pack is $0.75) and a Mega Coin Crate about 110M (the 100M pack is $2.49). You pay for the chance of a big hit. They are a fun flutter, not a money strategy.',
+          'On average both pay far less than the same money bought as a [money pack](/donutsmp-money) – a Coin Crate averages about 21M (the 25M pack is $0.75) and a Mega Coin Crate about 110M (the 100M pack is $1.99). You pay for the chance of a big hit. They are a fun flutter, not a money strategy.',
         ],
       },
       {
         heading: 'Single-drop crates – Spawner, Netherite and Elytra',
         paragraphs: [
-          'The [Spawner Crate](/product/spawner-crate) ($2.99) gives one spawner drop: 2–4 zombie spawners or a single skeleton spawner most of the time, creepers or a pair of skellies in about one crate in four, an iron golem spawner in about one in 12 and 2–3 blazes in about one in 20. The jackpots are a [Cow Spawner](/product/cow-spawner) in about one crate in 33 and 10 skeleton spawners in roughly one in a hundred.',
-          'The [Netherite Crate](/product/netherite-crate) ($5.99) gives one netherite drop – debris, an ingot or a god sword usually, a full god armor set in about one crate in twelve and a netherite block in about one in 55. The [Elytra Crate](/product/elytra-crate) ($7.99) has the best Elytra odds per dollar: about **one crate in twelve** is an Elytra, the rest are totems, a god bow, a mace, a trident or a netherite armor set.',
+          'The [Spawner Crate](/product/spawner-crate) ($2.49) gives one spawner drop: 2–4 zombie spawners or a single skeleton spawner most of the time, creepers or a pair of skellies in about one crate in four, an iron golem spawner in about one in 12 and 2–3 blazes in about one in 20. The jackpots are a [Cow Spawner](/product/cow-spawner) in about one crate in 33 and 10 skeleton spawners in roughly one in a hundred.',
+          'The [Netherite Crate](/product/netherite-crate) ($5.99) gives one netherite drop – debris, an ingot or a god sword usually, a full god armor set in about one crate in twelve and a netherite block in about one in 55. The [Elytra Crate](/product/elytra-crate) ($6.99) has the best Elytra odds per dollar: about **one crate in twelve** is an Elytra, the rest are totems, a god bow, a mace, a trident or a netherite armor set.',
         ],
       },
       {
-        heading: 'Mystery Box – $3.99, 2 drops',
+        heading: 'Mystery Box – $3.49, 2 drops',
         paragraphs: [
           'The [Mystery Box](/product/mystery-box) draws two different lines from a 12-line pool. A skeleton spawner, 10M money, totems and golden apples are the commons; creeper spawners and 25M money come next, an iron golem spawner or netherite ingot shows up in about one box in eight, and 100M money, a netherite block, dragon head or Elytra are rare jackpots (the Elytra is roughly one box in 200).',
         ],
       },
       {
-        heading: 'Elite Mystery Box – $8.99, 2 drops',
+        heading: 'Elite Mystery Box – $7.99, 2 drops',
         paragraphs: [
           'The [Elite Mystery Box](/product/elite-mystery-box) draws two lines from a stronger pool with bigger stacks: 25M money, skeleton and iron golem spawners, golden apples, totems and heavy cores, with netherite ingots in about one box in six. 100M money (about one in 29), a netherite block, a dragon head and an Elytra (each roughly one in 75–105) are the jackpots.',
         ],
       },
       {
-        heading: 'God Mystery Box – $19.99, 3 drops',
+        heading: 'God Mystery Box – $17.99, 3 drops',
         paragraphs: [
           'The [God Mystery Box](/product/god-mystery-box) draws three of ten lines: blaze and iron golem spawners, heavy cores, 50M money, totems and netherite ingots are the usual drops. 250M money and a netherite block each land in about one box in 22, an Elytra in about one in 27 and a dragon head in about one in 33.',
         ],
@@ -398,7 +398,7 @@ const raw: GuideInput[] = [
         ],
         list: [
           '**Want something specific:** buy it directly. It is always cheaper on average.',
-          '**Want a cheap Elytra shot:** Elytra Crate – about 1 in 12 for $7.99.',
+          '**Want a cheap Elytra shot:** Elytra Crate – about 1 in 12 for $6.99.',
           '**Want money with upside:** Coin Crate for fun, Mega Coin Crate for the 1B chance – a plain money pack is always cheaper per million.',
           '**Want variety on a small budget:** Mystery Box.',
           '**Want the best jackpot odds overall:** Legendary Crate.',
@@ -416,7 +416,7 @@ const raw: GuideInput[] = [
       },
       {
         q: 'What is the cheapest way to try for an Elytra?',
-        a: 'The Elytra Crate: about one crate in twelve is an Elytra for $7.99. If you want one for certain, the Elytra costs $28.49 on its own.',
+        a: 'The Elytra Crate: about one crate in twelve is an Elytra for $6.99. If you want one for certain, the Elytra costs $19.99 on its own.',
       },
       {
         q: 'Can I choose what I get instead?',
@@ -436,7 +436,7 @@ const raw: GuideInput[] = [
     title: 'DonutSMP Elytra: How to Get One and What It Costs',
     seoTitle: 'DonutSMP Elytra Guide – How to Get One & Cost | {{store}}',
     metaDescription:
-      'Every way to get an Elytra on DonutSMP – End cities, the auction house, mystery boxes or buying one for $28.49 – plus rockets, enchantments and base hunting.',
+      'Every way to get an Elytra on DonutSMP – End cities, the auction house, mystery boxes or buying one for $19.99 – plus rockets, enchantments and base hunting.',
     intro:
       'An Elytra changes how you play DonutSMP. Without one you walk, boat and nether-tunnel; with one, distant regions are a short flight away and base hunting becomes possible. This guide covers every way to get an Elytra on the server, what each route costs in time or money, which enchantments matter, how to keep it fueled with rockets and what players actually do once they have wings.',
     sections: [
@@ -463,15 +463,15 @@ const raw: GuideInput[] = [
       {
         heading: 'Route 3: Mystery boxes',
         paragraphs: [
-          'Several of our boxes have an Elytra in the pool. The [Elytra Crate](/product/elytra-crate) ($7.99) gives one in about every 12 crates, the [God Mystery Box](/product/god-mystery-box) ($19.99) about 1 in 27 and the [Legendary Crate](/product/legendary-crate) ($34.99) about 1 in 8 – still gambles compared with buying it directly. Full odds and how they are calculated are in the [mystery box guide](/guides/donutsmp-mystery-boxes-explained).',
+          'Several of our boxes have an Elytra in the pool. The [Elytra Crate](/product/elytra-crate) ($6.99) gives one in about every 12 crates, the [God Mystery Box](/product/god-mystery-box) ($17.99) about 1 in 27 and the [Legendary Crate](/product/legendary-crate) ($34.99) about 1 in 8 – still gambles compared with buying it directly. Full odds and how they are calculated are in the [mystery box guide](/guides/donutsmp-mystery-boxes-explained).',
           'A box is the right choice if you want loot anyway and an Elytra would be a bonus. If the wings are the only thing you want, read on.',
         ],
       },
       {
-        heading: 'Route 4: Buy it – $28.49',
+        heading: 'Route 4: Buy it – $19.99',
         paragraphs: [
-          'The [Elytra](/product/elytra) in our store is **$28.49** (down from $29.99) and comes with **Unbreaking III and Mending** already applied – the two enchantments that matter, because together they mean you never have to repair it as long as you pick up XP. Up to 20 per order.',
-          'It is also in two bundles: the [Pro Bundle](/product/pro-bundle) ($40.99) adds 50M and 16 skeleton spawners in one order and one handover, and the [Basehunter Bundle](/product/basehunter-bundle) ($33.99) pairs the Elytra with an Amethyst (Shard) Pickaxe, 16 totems and 20M in one order – everything you need to go hunting on day one.',
+          'The [Elytra](/product/elytra) in our store is **$19.99** and comes with **Unbreaking III and Mending** already applied – the two enchantments that matter, because together they mean you never have to repair it as long as you pick up XP. Up to 20 per order.',
+          'It is also in two bundles: the [Pro Bundle](/product/pro-bundle) ($28.99) adds 50M and 16 skeleton spawners in one order and one handover, and the [Basehunter Bundle](/product/basehunter-bundle) ($24.99) pairs the Elytra with an Amethyst (Shard) Pickaxe, 16 totems and 20M in one order – everything you need to go hunting on day one.',
           'Delivery is in-game by our staff: join DonutSMP with the username on your order, accept the teleport and take the drop. {{eta}} No bot, no account access – and, as with everything we sell, DonutSMP’s rules prohibit real-money trading, so the decision and the risk are yours. {{store}} is not affiliated with DonutSMP or Mojang.',
         ],
       },
@@ -503,7 +503,7 @@ const raw: GuideInput[] = [
     faq: [
       {
         q: 'How much does an Elytra cost on DonutSMP?',
-        a: 'In our store, $28.49 with Unbreaking III and Mending. In-game prices move a lot – in our own trading an Elytra goes for around 700M coins (November 2026), fan trackers listed less a few months earlier – and they are usually the highest of any single item.',
+        a: 'In our store, $19.99 with Unbreaking III and Mending. In-game prices move a lot – in our own trading an Elytra goes for around 700M coins (November 2026), fan trackers listed less a few months earlier – and they are usually the highest of any single item.',
       },
       {
         q: 'Is the Elytra enchanted?',
@@ -515,7 +515,7 @@ const raw: GuideInput[] = [
       },
       {
         q: 'What is cheaper – a God box or the Elytra?',
-        a: 'The box is cheaper ($19.99 vs $28.49), but it only contains an Elytra in about one box in 22 – the other drops are blaze spawners, heavy cores, netherite and the like. Buying the Elytra gives it with certainty. Pick based on whether you want the other loot.',
+        a: 'The box is cheaper ($17.99 vs $19.99), but it only contains an Elytra in about one box in 27 – the other drops are blaze spawners, heavy cores, netherite and the like. Buying the Elytra gives it with certainty. Pick based on whether you want the other loot.',
       },
     ],
     relatedProductIds: ['elytra', 'creeper-spawner', 'pro-bundle', 'basehunter-bundle'],
@@ -531,7 +531,7 @@ const raw: GuideInput[] = [
     title: 'DonutSMP Base Hunting Guide: Shard Pickaxe, Elytra and Tactics',
     seoTitle: 'DonutSMP Base Hunting Guide – Gear & Tactics | {{store}}',
     metaDescription:
-      'How base hunting works on DonutSMP: what hunters look for, the gear (Elytra, Shard Pickaxe, totems), honest odds and the Basehunter Bundle at $33.99.',
+      'How base hunting works on DonutSMP: what hunters look for, the gear (Elytra, Shard Pickaxe, totems), honest odds and the Basehunter Bundle at $24.99.',
     intro:
       'Base hunting is the DonutSMP endgame for a lot of players: fly out, find somebody’s hidden base, and leave with their spawners, netherite and shulkers. It is also where most of the server’s drama comes from. This guide is an honest look at how hunting actually works – what you are looking for, the gear that makes a difference, the tactics that find bases, and the part nobody advertises: most sessions find nothing.',
     sections: [
@@ -545,10 +545,10 @@ const raw: GuideInput[] = [
       {
         heading: 'The gear that matters',
         paragraphs: [
-          'Six things separate a hunter from a tourist. If you want all of them at once, the [Basehunter Bundle](/product/basehunter-bundle) packages the Elytra, the Amethyst (Shard) Pickaxe, 16 totems and 20M for rockets and supplies in a single $33.99 order – the quickest way to go from zero to a first hunting session.',
+          'Six things separate a hunter from a tourist. If you want all of them at once, the [Basehunter Bundle](/product/basehunter-bundle) packages the Elytra, the Amethyst (Shard) Pickaxe, 16 totems and 20M for rockets and supplies in a single $24.99 order – the quickest way to go from zero to a first hunting session.',
         ],
         list: [
-          '**Elytra with Mending** – non-negotiable. You will cover tens of thousands of blocks per session. Ours is $28.49 with Unbreaking III and Mending ([Elytra](/product/elytra)).',
+          '**Elytra with Mending** – non-negotiable. You will cover tens of thousands of blocks per session. Ours is $19.99 with Unbreaking III and Mending ([Elytra](/product/elytra)).',
           '**Rockets – a lot.** Two or three stacks per session. A creeper spawner farm is the long-term supply.',
           '**Shard Pickaxe** – the [DonutSMP custom pickaxe](/product/amethyst-pickaxe) ($4.79), formerly called the Amethyst Pickaxe and nicknamed “the drill”. It mines a 3×3 area at max-netherite speed, so you are in and out before the owner logs on. It carries a self-destruct timer (one day, according to the community wikis), so use it soon after you get it.',
           '**Totems of Undying** – stack them. A hunter who dies loses the loot and the Elytra. $0.25 each, $0.19 from 64 ([Totems](/product/totem-of-undying)).',
@@ -681,7 +681,7 @@ const raw: GuideInput[] = [
         paragraphs: [
           'A store is still a seller you pay first. The difference is structural. At {{store}} the money and items exist before you pay – stock levels on product pages are live. Every order has an ID, a locked price, a timeline and a payment reference you submitted yourself; you can open it at [/track](/track) any time without talking to anyone. Reviews can only be written from delivered orders and are tied to this domain rather than a Discord tag. And there is a published [refund policy](/refund-policy) that says what happens if we fail.',
           'Delivery is still done by real people – a staff member running `/pay` or teleporting to you with a shulker – but the record exists whether or not that person is online. {{eta}} If something goes wrong you have a page to show, not a DM thread with a deleted account.',
-          'Prices are also published and tiered: 1M is $0.03 and falls to $0.02 per million from 250M, spawners are priced on what we see them trade for in-game (a skeleton spawner is $0.89, falling to $0.69 at 250+), and carts over $15, $40 and $100 get 5%, 8% and 12% off automatically.',
+          'Prices are also published and tiered: 1M is $0.03 and falls to $0.02 per million from 100M, spawners are priced on what we see them trade for in-game (a skeleton spawner is $0.69, falling to $0.49 at 250+), and carts over $15, $40 and $100 get 5%, 8% and 12% off automatically.',
         ],
       },
       {

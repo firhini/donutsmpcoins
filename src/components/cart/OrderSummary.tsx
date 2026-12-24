@@ -97,7 +97,7 @@ export function OrderSummary({
         {quote.couponDiscountCents > 0 && <Row label={`Code ${quote.couponCode}`} value={`−${fmt(quote.couponDiscountCents)}`} tone="good" />}
         {quote.referralDiscountCents > 0 && <Row label={`Referral ${quote.referralCode}`} value={`−${fmt(quote.referralDiscountCents)}`} tone="good" />}
         {quote.creditAppliedCents > 0 && <Row label="Store credit" value={`−${fmt(quote.creditAppliedCents)}`} tone="good" />}
-        {(quote.bonusMillions ?? 0) > 0 && <Row label={`First-order bonus +${quote.bonusPercent}%`} value={`+${formatMillions(quote.bonusMillions!)} free`} tone="good" />}
+        {(quote.bonusMillions ?? 0) > 0 && <Row label={`${quote.bonusLabel ?? 'Bonus'} +${quote.bonusPercent}%`} value={`+${formatMillions(quote.bonusMillions!)} free`} tone="good" />}
         {fee > 0 && <Row label={`${feeName ?? 'Payment'} fee +${feePercent}%`} value={`+${fmt(fee)}`} tone="warn" />}
       </div>
 

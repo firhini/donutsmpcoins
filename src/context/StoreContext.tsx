@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Catalog, Category, CurrencyConfig, Product, PublicConfig, SiteStats } from '../shared/types';
 import { apiGet } from '../lib/api';
-import { applyDailyDeal, applySale, dealOfTheDay, formatMoney, saleActive } from '../shared/pricing';
+import { applyDailyDeal, applySale, dealOfTheDay, formatMoney, moneyBonusFor, saleActive, type MoneyBonus } from '../shared/pricing';
 import { defaultCatalog } from '../data/catalog';
 import { defaultSettings } from '../data/settings';
 import { storageGet, storageSet } from '../lib/device';
@@ -9,6 +9,8 @@ import { storageGet, storageSet } from '../lib/device';
 interface StoreApi {
   /** false during SSR and the first client render – gate time-dependent UI on it */
   hydrated: boolean;
+  /** running bonus event for everyone, null when none is active */
+  bonusEvent: MoneyBonus | null;
   config: PublicConfig;
   catalog: Catalog;
   products: Product[];
@@ -46,6 +48,8 @@ const fallbackConfig: PublicConfig = {
   reviewRewardPercent: defaultSettings.reviewRewardPercent,
   welcomeCoupon: defaultSettings.welcomeCoupon,
   firstOrderBonus: defaultSettings.firstOrderBonus,
+  repeatBonus: defaultSettings.repeatBonus,
+  bonusEvent: defaultSettings.bonusEvent,
   currencies: defaultSettings.currencies,
   delivery: defaultSettings.delivery,
   maintenance: defaultSettings.maintenance,
@@ -123,7 +127,7 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
 
   // re-check once a minute while a timed sale runs, so prices switch back the moment it ends
   const [now, setNow] = useState(() => Date.now());
-  const timedSale = (saleActive(config.sale) && !!config.sale.endsAt) || !!dealOfTheDay(config.dailyDeal);
+  const timedSale = (saleActive(config.sale) && !!config.sale.endsAt) || !!dealOfTheDay(config.dailyDeal) || !!config.bonusEvent?.enabled;
   useEffect(() => {
     if (!timedSale) return;
     const t = setInterval(() => setNow(Date.now()), 60_000);
@@ -134,6 +138,10 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
   // fail to hydrate (React #418) as soon as the deal rotated.
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
+  const bonusEvent = useMemo(() => {
+    const b = hydrated ? moneyBonusFor({ bonusEvent: config.bonusEvent }, false, new Date(now)) : null;
+    return b;
+  }, [hydrated, config.bonusEvent, now]);
   const products = useMemo(
     () => (hydrated ? applyDailyDeal(applySale(catalog.products, config.sale, new Date(now)), config.dailyDeal, new Date(now)) : catalog.products),
     [hydrated, catalog.products, config.sale, config.dailyDeal, now],
@@ -155,8 +163,9 @@ export function StoreProvider({ children, initial }: { children: ReactNode; init
       setCurrency,
       fmt,
       hydrated,
+      bonusEvent,
     }),
-    [config, catalog, products, stats, loading, error, refresh, currency, setCurrency, fmt, hydrated],
+    [config, catalog, products, stats, loading, error, refresh, currency, setCurrency, fmt, hydrated, bonusEvent],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

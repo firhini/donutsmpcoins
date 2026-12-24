@@ -133,6 +133,7 @@ export interface Quote {
   /** free bonus millions added to this order (first-order bonus) */
   bonusMillions?: number;
   bonusPercent?: number;
+  bonusLabel?: string;
   /** human readable warnings (e.g. coupon min order not met) */
   warnings: string[];
 }
@@ -550,6 +551,10 @@ export interface SiteSettings {
   welcomeCoupon: { enabled: boolean; code: string; percent: number };
   /** extra free millions on a player's first paid money order (money costs the owner ~1¢ per 1M) */
   firstOrderBonus: { enabled: boolean; percent: number };
+  /** extra free millions on every later money order */
+  repeatBonus: { enabled: boolean; percent: number };
+  /** time-limited bonus for everyone (the highest applicable bonus counts, they never add up) */
+  bonusEvent: { enabled: boolean; label: string; percent: number; endsAt?: string };
   currencies: CurrencyConfig[];
   delivery: {
     moneyText: string;
@@ -591,6 +596,8 @@ export interface PublicConfig {
   reviewRewardPercent: number;
   welcomeCoupon: SiteSettings['welcomeCoupon'];
   firstOrderBonus: SiteSettings['firstOrderBonus'];
+  repeatBonus: SiteSettings['repeatBonus'];
+  bonusEvent: SiteSettings['bonusEvent'];
   currencies: CurrencyConfig[];
   delivery: SiteSettings['delivery'];
   maintenance: SiteSettings['maintenance'];

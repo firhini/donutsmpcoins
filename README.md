@@ -25,6 +25,7 @@ in dem du Bestellungen abarbeitest. Gebaut für **Netlify** (kostenloser Plan re
 **Kostenlos-Features (Kundenbindung)**
 - 🎡 **Daily Spin** – 1× pro 24 h drehen: Gutscheine (5–25 %), 1M/5M/20M Coins, Skelett-Spawner, …
   (Server entscheidet das Ergebnis, Cooldown per IP + Gerät, max. 1 Gratis-Item pro Minecraft-Name pro Woche)
+- **Bonus-Event** (zeitlich begrenzt, z. B. Winter-Bonus +30 % für alle) und **Stammkunden-Bonus** (+10 % ab der zweiten Geld-Bestellung). Es zählt immer der höchste Bonus; Codes über 10 % ersetzen ihn.
 - **Erstkauf-Bonus**: +25 % Gratis-Millionen auf die erste bezahlte Geld-Bestellung eines Spielers (Admin → Einstellungen → Referral & rewards). Wird als eigene 0-$-Zeile an die Bestellung gehängt und ist im `/pay`-Betrag enthalten.
 - Willkommens-Gutschein, Gutschein-Codes (Prozent/Fix, Mindestbestellwert, Nutzungen, Ablauf, an Spieler gebunden)
 - **Referral**: Freund bekommt 5 % Rabatt, du bekommst 5 % des Bestellwerts als Store-Guthaben

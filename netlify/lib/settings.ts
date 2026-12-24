@@ -29,6 +29,7 @@ export async function getSettings(): Promise<SiteSettings> {
 /** Empty strings sent by the admin UI to clear optional dates become undefined. */
 function normalize(s: SiteSettings): SiteSettings {
   if (s.sale && (s.sale.endsAt as unknown) === '') s.sale = { ...s.sale, endsAt: undefined };
+  if (s.bonusEvent && (s.bonusEvent.endsAt as unknown) === '') s.bonusEvent = { ...s.bonusEvent, endsAt: undefined };
   return s;
 }
 
@@ -98,6 +99,8 @@ export function toPublicConfig(settings: SiteSettings): PublicConfig {
     reviewRewardPercent: settings.reviewRewardPercent,
     welcomeCoupon: settings.welcomeCoupon,
     firstOrderBonus: settings.firstOrderBonus,
+    repeatBonus: settings.repeatBonus,
+    bonusEvent: settings.bonusEvent,
     currencies: settings.currencies,
     delivery: settings.delivery,
     maintenance: settings.maintenance,

@@ -7,6 +7,7 @@ import { useToast } from '../../context/ToastContext';
 import { Icon } from '../ui/Icons';
 import { GoogleLogo, LoginButtons } from '../auth/LoginButtons';
 import { safeHref, isExternal } from '../../lib/url';
+import { bonusEndLabel } from '../shop/BonusNote';
 import '../../styles/shop.css';
 
 const NAV: { to: string; label: string; badge?: string; mobileOnly?: boolean }[] = [
@@ -21,8 +22,17 @@ const NAV: { to: string; label: string; badge?: string; mobileOnly?: boolean }[]
 ];
 
 export function AnnouncementBar() {
-  const { config } = useStore();
+  const { config, bonusEvent } = useStore();
   const a = config.announcement;
+  if (bonusEvent) {
+    return (
+      <div className="announce" role="region" aria-label="Announcement">
+        <Link to="/donutsmp-money">
+          {bonusEvent.label}: +{bonusEvent.percent}% free money on every order{bonusEvent.endsAt ? ` until ${bonusEndLabel(bonusEvent.endsAt)}` : ''}
+        </Link>
+      </div>
+    );
+  }
   if (!a?.enabled || !a.text) return null;
   const href = safeHref(a.link);
   const inner = href ? (isExternal(href) ? <a href={href} target="_blank" rel="noreferrer">{a.text}</a> : <Link to={href}>{a.text}</Link>) : a.text;

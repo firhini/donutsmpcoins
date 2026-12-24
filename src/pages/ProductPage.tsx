@@ -1,3 +1,4 @@
+import { BonusNote } from '../components/shop/BonusNote';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { formatMillions } from '../shared/pricing';
@@ -161,6 +162,7 @@ export default function ProductPage() {
             <span className="badge">{kindLabel(product.kind)}</span>
           </div>
           <h1>{product.name}</h1>
+          {isMoneyKind && <BonusNote millions={qty * (product.moneyMillions ?? 1)} long />}
           <div className="pp-price">
             <Price cents={product.priceCents} compareAtCents={product.compareAtCents} size="xl" />
             {product.unitLabel && <span className="muted">{product.unitLabel}</span>}

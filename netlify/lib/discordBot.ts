@@ -361,7 +361,7 @@ export async function buildPanels(): Promise<Panel[]> {
         {
           title: `🍩 Welcome to ${store}!`,
           color: COLOR.gold,
-          description: `${server} money, spawners, mystery boxes and items – delivered in-game by real staff.\n\n• **Every daily spin wins**\n• **Mystery Box sale** – up to 33% off\n• Pay with ${methods.length ? methods.join(', ') : 'card or crypto'}`,
+          description: `${server} money, spawners, mystery boxes and items – delivered in-game by real staff.\n\n• **Every daily spin wins**\n• **Free bonus money** on every money order\n• Pay with ${methods.length ? methods.join(', ') : 'card or crypto'}`,
           url: siteUrl(),
           footer,
         },

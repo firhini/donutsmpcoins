@@ -142,3 +142,20 @@
 .content-cta .qb .btn {
   flex: none;
 }
+
+.qb-extra {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--mint-400);
+}
+.bonus-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0;
+  font-size: 0.86rem;
+  color: var(--mint-400);
+}
+.bonus-note svg {
+  flex: none;
+}

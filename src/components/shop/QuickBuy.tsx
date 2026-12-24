@@ -5,6 +5,7 @@ import { useCart } from '../../context/CartContext';
 import { useStore } from '../../context/StoreContext';
 import { track } from '../../lib/track';
 import { Icon } from '../ui/Icons';
+import { bonusEndLabel } from './BonusNote';
 import '../../styles/quickbuy.css';
 
 /** Per-million rates are fractions of a cent – show three decimals. */
@@ -21,13 +22,16 @@ const POPULAR = 'money-100m';
  * Uses the fixed packs (they are the cheapest way to buy round amounts).
  */
 export function QuickBuy({ title = 'How much money do you want?', compact = false, source = 'quickbuy' }: { title?: string; compact?: boolean; source?: string }) {
-  const { products, fmt, config, currency } = useStore();
+  const { products, fmt, config, currency, bonusEvent } = useStore();
   const { add } = useCart();
   const navigate = useNavigate();
   const packs = useMemo(() => PACK_IDS.map((id) => products.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden), [products]);
   const [sel, setSel] = useState(POPULAR);
   const unit = products.find((p) => p.id === 'money-1m');
-  const bonus = config.firstOrderBonus?.enabled ? config.firstOrderBonus.percent : 0;
+  // an event counts for everyone; otherwise promise only the first-order bonus
+  const firstBonus = config.firstOrderBonus?.enabled ? config.firstOrderBonus.percent : 0;
+  const event = bonusEvent && bonusEvent.percent >= firstBonus ? bonusEvent : null;
+  const bonus = event ? event.percent : firstBonus;
   const picked = packs.find((p) => p.id === sel) ?? packs[0];
   if (!picked) return null;
   const millions = picked.moneyMillions ?? 0;
@@ -43,7 +47,7 @@ export function QuickBuy({ title = 'How much money do you want?', compact = fals
     <section className={`qb ${compact ? 'qb-compact' : ''}`} aria-label="Buy money">
       <div className="qb-head">
         <h2 className="qb-title">{title}</h2>
-        {bonus > 0 && <span className="qb-bonus-tag">First order: +{bonus}% free</span>}
+        {bonus > 0 && <span className="qb-bonus-tag">{event ? `${event.label}: +${bonus}% free` : `First order: +${bonus}% free`}</span>}
       </div>
 
       <div className="qb-grid" role="radiogroup" aria-label="Money pack">
@@ -55,6 +59,7 @@ export function QuickBuy({ title = 'How much money do you want?', compact = fals
             <button key={p.id} type="button" role="radio" aria-checked={active} className={`qb-pack ${active ? 'is-active' : ''}`} onClick={() => setSel(p.id)}>
               {p.id === POPULAR && <span className="qb-ribbon">Most bought</span>}
               <span className="qb-amount">{formatMillions(m)}</span>
+              {event && <span className="qb-extra">+{formatMillions(Math.floor((m * bonus) / 100))} free</span>}
               <span className="qb-price">{fmt(p.priceCents)}</span>
               <span className="qb-per">{perMillion(per, currency)}/1M</span>
             </button>
@@ -63,13 +68,22 @@ export function QuickBuy({ title = 'How much money do you want?', compact = fals
       </div>
 
       <button type="button" className="btn btn-primary btn-lg btn-block qb-cta" onClick={buy}>
-        Buy {formatMillions(millions)} for {fmt(picked.priceCents)} <Icon name="arrowRight" size={18} />
+        {event ? `Get ${formatMillions(millions + extra)}` : `Buy ${formatMillions(millions)}`} for {fmt(picked.priceCents)} <Icon name="arrowRight" size={18} />
       </button>
 
       <ul className="qb-facts">
         {extra > 0 && (
           <li className="qb-fact-bonus">
-            <Icon name="gift" size={14} /> First order? You get <strong>{formatMillions(millions + extra)}</strong> – {formatMillions(extra)} on us
+            <Icon name="gift" size={14} />{' '}
+            {event ? (
+              <span>
+                <strong>{formatMillions(extra)} on us</strong> – for everyone{event.endsAt ? `, until ${bonusEndLabel(event.endsAt)}` : ''}
+              </span>
+            ) : (
+              <span>
+                First order? You get <strong>{formatMillions(millions + extra)}</strong> – {formatMillions(extra)} on us
+              </span>
+            )}
           </li>
         )}
         <li>

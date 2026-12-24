@@ -291,30 +291,61 @@ describe('POST /orders/:id/reference', () => {
   });
 });
 
-describe('first-order money bonus', () => {
-  it('adds free bonus millions to a new player\'s first paid money order only', async () => {
-    const q = await post<Quote>('/quote', { items: [{ productId: 'money-100m', qty: 1 }, { productId: 'elytra', qty: 1 }], username: 'BonusKid' });
-    expect(q.data.bonusMillions).toBe(25);
-    expect(q.data.bonusPercent).toBe(25);
+describe('money bonus', () => {
+  const noEvent = { bonusEvent: { ...defaultSettings.bonusEvent, enabled: false } };
+  const quoteFor = async (username: string, extra: Record<string, unknown> = {}) => (await post<Quote>('/quote', { items: [{ productId: 'money-100m', qty: 1 }], username, ...extra })).data;
+  afterEach(async () => {
+    await lib.settings.saveSettings({ bonusEvent: defaultSettings.bonusEvent, firstOrderBonus: defaultSettings.firstOrderBonus, repeatBonus: defaultSettings.repeatBonus });
+  });
+
+  it('gives 25% on the first paid money order and 10% afterwards', async () => {
+    await lib.settings.saveSettings(noEvent);
+    expect(await quoteFor('BonusKid')).toMatchObject({ bonusMillions: 25, bonusPercent: 25, bonusLabel: 'First-order bonus' });
     const first = await createOrder({ username: 'BonusKid', items: [{ productId: 'money-100m', qty: 1 }] });
-    const bonus = first.items.find((i) => i.bonus)!;
-    expect(bonus).toMatchObject({ productId: 'money-1m', kind: 'money', qty: 25, unitPriceCents: 0, lineTotalCents: 0, moneyMillions: 1 });
-    expect(first.totalCents).toBe(249);
-    // an unpaid order does not use up the bonus, a paid one does
-    expect((await post<Quote>('/quote', { items: [{ productId: 'money-1m', qty: 40 }], username: 'BonusKid' })).data.bonusMillions).toBe(10);
+    expect(first.items.find((i) => i.bonus)).toMatchObject({ productId: 'money-1m', kind: 'money', qty: 25, unitPriceCents: 0, lineTotalCents: 0, moneyMillions: 1 });
+    expect(first.totalCents).toBe(defaultProducts.find((p) => p.id === 'money-100m')!.priceCents);
+    // an unpaid order does not use up the first-order bonus, a paid one does
+    expect((await quoteFor('BonusKid')).bonusMillions).toBe(25);
     await lib.orders.setOrderStatus((await lib.orders.getOrder(first.id))!, 'paid', 'test');
-    const again = await post<Quote>('/quote', { items: [{ productId: 'money-1m', qty: 40 }], username: 'bonuskid' });
-    expect(again.data.bonusMillions).toBeUndefined();
-    // no money in the cart → no bonus
+    expect(await quoteFor('bonuskid')).toMatchObject({ bonusMillions: 10, bonusLabel: 'Welcome-back bonus' });
     expect((await post<Quote>('/quote', { items: [{ productId: 'elytra', qty: 1 }], username: 'Fresh' })).data.bonusMillions).toBeUndefined();
   });
 
+  it('uses the running event instead of adding it up, and stops when it ends', async () => {
+    const event = (endsAt: string) => lib.settings.saveSettings({ bonusEvent: { enabled: true, label: 'Test event', percent: 35, endsAt } });
+    await event(new Date(Date.now() + 60_000).toISOString());
+    expect(await quoteFor('EventKid')).toMatchObject({ bonusMillions: 35, bonusLabel: 'Test event' });
+    await event(new Date(Date.now() - 60_000).toISOString());
+    expect(await quoteFor('EventKid')).toMatchObject({ bonusMillions: 25, bonusLabel: 'First-order bonus' });
+  });
+
+  it('does not stack with codes over 10%, but tells the player', async () => {
+    await lib.settings.saveSettings(noEvent);
+    await lib.coupons.createCoupon({ code: 'BIG25', type: 'percent', value: 25, source: 'admin' });
+    await lib.coupons.createCoupon({ code: 'SMALL10', type: 'percent', value: 10, source: 'admin' });
+    const big = await quoteFor('CodeKid', { discountCode: 'BIG25' });
+    expect(big.bonusMillions).toBeUndefined();
+    expect(big.warnings.join(' ')).toContain('replace the first-order bonus');
+    expect((await quoteFor('CodeKid', { discountCode: 'SMALL10' })).bonusMillions).toBe(25);
+  });
+
   it('can be switched off in the settings', async () => {
-    await lib.settings.saveSettings({ firstOrderBonus: { enabled: false, percent: 25 } });
-    try {
-      expect((await post<Quote>('/quote', { items: [{ productId: 'money-1m', qty: 100 }], username: 'NoBonus' })).data.bonusMillions).toBeUndefined();
-    } finally {
-      await lib.settings.saveSettings({ firstOrderBonus: defaultSettings.firstOrderBonus });
+    await lib.settings.saveSettings({ ...noEvent, firstOrderBonus: { enabled: false, percent: 25 } });
+    expect((await quoteFor('NoBonus')).bonusMillions).toBeUndefined();
+  });
+});
+
+/** Money must stay profitable with the biggest bonus: 1¢ per 1M buying cost, 0.27 + 5.3% card fee, 5% cashback. */
+describe('money margins', () => {
+  it('every pack earns something at the highest default bonus', () => {
+    const top = Math.max(defaultSettings.bonusEvent.percent, defaultSettings.firstOrderBonus.percent, defaultSettings.repeatBonus.percent) / 100;
+    const packs = defaultProducts.filter((x) => x.kind === 'money' && (x.moneyMillions ?? 0) >= 25);
+    // the daily deal sells some packs even cheaper
+    const deals = defaultSettings.dailyDeal.pool.flatMap((d) => packs.filter((p) => p.id === d.productId).map((p) => ({ ...p, name: `${p.name} (daily deal)`, priceCents: d.priceCents })));
+    for (const p of [...packs, ...deals]) {
+      const usd = (p.priceCents / 100) * (p.priceCents >= 1500 ? 0.95 : 1);
+      const profit = usd - (0.27 + usd * 0.053) - usd * 0.05 - ((p.moneyMillions ?? 0) * (1 + top)) / 100;
+      expect(profit, p.name).toBeGreaterThan(0);
     }
   });
 });
