@@ -19,8 +19,8 @@ export const COLORS = {
   gray: 0x64748b,
 };
 
-export async function notifyDiscord(embed: DiscordEmbed, content?: string): Promise<void> {
-  const url = process.env.DISCORD_WEBHOOK_URL;
+export async function notifyDiscord(embed: DiscordEmbed, content?: string, webhook = process.env.DISCORD_WEBHOOK_URL): Promise<void> {
+  const url = webhook;
   if (!url) return;
   try {
     const res = await fetch(url, {

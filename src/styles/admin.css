@@ -1689,3 +1689,13 @@ a.adm-tile:hover {
 .an-sources th.num {
   text-align: right;
 }
+
+.adm-overdue {
+  margin-bottom: 18px;
+}
+.adm-overdue-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}

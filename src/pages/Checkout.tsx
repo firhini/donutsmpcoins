@@ -24,8 +24,8 @@ import '../styles/cart.css';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Page() {
-  const { lines, quote: localQuote, discountCode, referralCode, clear, setDiscountCode } = useCart();
-  const { config, currency, fmt, loading: storeLoading } = useStore();
+  const { lines, quote: localQuote, discountCode, referralCode, clear, setDiscountCode, add, remove } = useCart();
+  const { config, currency, fmt, loading: storeLoading, productById } = useStore();
   const { toast } = useToast();
   const nav = useNavigate();
 
@@ -136,6 +136,22 @@ export default function Page() {
   const emailOk = !email.trim() || EMAIL_RE.test(email.trim());
   const methodTooSmall = !!method?.minCents && quote.totalCents < method.minCents;
   const methodOk = isFree || (!!method && !methodTooSmall);
+  // never leave a payment method selected that cannot take this amount while another one can
+  useEffect(() => {
+    if (isFree || !methodTooSmall) return;
+    const fits = methods.find((m) => !m.minCents || quote.totalCents >= m.minCents);
+    if (fits) setMethodId(fits.id);
+  }, [isFree, methodTooSmall, methods, quote.totalCents]);
+  // order below every method's minimum: offer the smallest pack that can be paid instead of a dead end
+  const belowAll = !isFree && quote.lines.length > 0 && methods.length > 0 && methods.every((m) => !!m.minCents && quote.totalCents < m.minCents);
+  const lowestMin = methods.length ? Math.min(...methods.map((m) => m.minCents ?? 0)) : 0;
+  const starterPack = productById('money-25m');
+  const swapToPack = !!starterPack && lines.length > 0 && lines.every((l) => l.product.kind === 'money') && localQuote.totalCents < starterPack.priceCents;
+  const fixSmallOrder = () => {
+    if (!starterPack) return;
+    if (swapToPack) lines.forEach((l) => remove(l.productId));
+    add(starterPack.id, 1, { silent: true, open: false });
+  };
   const maintenance = !!config.maintenance?.enabled;
 
   const blocker = !lines.length
@@ -151,7 +167,9 @@ export default function Page() {
             : !emailOk
               ? 'Enter a valid e-mail or leave it empty.'
               : !methodOk
-                ? methodTooSmall
+                ? belowAll
+                  ? `The smallest order we can charge is ${fmt(lowestMin)}.`
+                  : methodTooSmall
                   ? `${method?.name} needs a minimum of ${fmt(method?.minCents ?? 0)} – pick another method or add items.`
                   : 'Choose a payment method.'
                 : !tos
@@ -455,14 +473,30 @@ export default function Page() {
                   <div className="skeleton" style={{ height: 84 }} />
                 </div>
               ) : (
-                <PaymentMethodPicker methods={methods} value={methodId} onChange={setMethodId} totalCents={quote.totalCents} />
+                <>
+                  {belowAll && (
+                    <div className="alert alert-warn co-below-min" role="status">
+                      <Icon name="info" size={18} />
+                      <div>
+                        <strong>The smallest order we can charge is {fmt(lowestMin)}.</strong>{' '}
+                        {starterPack && (swapToPack ? `25M is only ${fmt(starterPack.priceCents)} – switch with one tap.` : `Add 25M money for ${fmt(starterPack.priceCents)} and you are good to go.`)}
+                        {starterPack && (
+                          <button type="button" className="btn btn-primary btn-sm co-below-min-btn" onClick={fixSmallOrder}>
+                            {swapToPack ? `Make it 25M for ${fmt(starterPack.priceCents)}` : `Add 25M for ${fmt(starterPack.priceCents)}`}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  <PaymentMethodPicker methods={methods} value={belowAll ? '' : methodId} onChange={setMethodId} totalCents={quote.totalCents} />
+                </>
               )}
               {!isFree && method?.type === 'manual' && (
                 <p className="co-hint">
                   <Icon name="info" size={14} /> You get the payment details right after placing the order. Paste your transaction ID and we confirm manually – usually within minutes.
                 </p>
               )}
-              {!isFree && method && method.type !== 'manual' && (
+              {!isFree && !belowAll && method && method.type !== 'manual' && (
                 <p className="co-hint">
                   <Icon name="bolt" size={14} /> {method.name} confirms automatically – delivery starts as soon as the payment lands.
                 </p>

@@ -60,7 +60,7 @@ export function PaymentMethodPicker({
               <span className="pm-tags">
                 <span className={`badge ${auto ? 'badge-green' : 'badge-blue'}`}>{auto ? 'Automatic' : 'Manual confirmation'}</span>
                 {m.feePercent ? <span className="badge badge-gold">+{m.feePercent}% fee</span> : null}
-                {m.minCents ? <span className={`badge ${tooSmall ? 'badge-red' : ''}`}>min {fmt(m.minCents)}</span> : null}
+                {tooSmall ? <span className="badge badge-red">min {fmt(m.minCents!)}</span> : null}
               </span>
             </span>
             <span className="pm-check" aria-hidden="true">

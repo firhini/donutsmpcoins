@@ -2847,3 +2847,14 @@
   align-items: center;
   flex-wrap: wrap;
 }
+
+.co-below-min {
+  margin-bottom: 14px;
+}
+.co-below-min-btn {
+  display: flex;
+  margin-top: 10px;
+}
+.od-declined {
+  margin: 0 0 16px;
+}

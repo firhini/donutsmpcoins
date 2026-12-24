@@ -40,6 +40,8 @@ export interface AdminDashboard {
   recent: OrderIndexEntry[];
   pendingReviews: number;
   activeGiveaways: number;
+  /** paid with real money, not delivered for over 2 hours – oldest first */
+  overdue: OrderIndexEntry[];
   integrations: AdminIntegrations;
 }
 
@@ -215,6 +217,7 @@ export async function getDashboard(): Promise<AdminDashboard> {
     recent: Array.isArray(r.recent) ? r.recent : [],
     pendingReviews: r.pendingReviews ?? 0,
     activeGiveaways: r.activeGiveaways ?? 0,
+    overdue: Array.isArray(r.overdue) ? r.overdue : [],
     integrations: { stripe: false, paypal: false, nowpayments: false, discord: false, ...(r.integrations ?? {}) },
   };
 }

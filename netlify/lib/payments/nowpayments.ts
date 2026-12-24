@@ -10,6 +10,12 @@ import { ProviderError, fetchWithTimeout, itemsSummary, readBody } from './commo
 
 const API = 'https://api.nowpayments.io/v1';
 
+/**
+ * Smallest crypto order. Coins have their own minimum transfer (often a few dollars), so tiny orders
+ * end on an invoice nobody can pay – every crypto order below $1 so far expired unpaid.
+ */
+export const CRYPTO_MIN_CENTS = 500;
+
 export interface NowInvoice {
   id: string;
   invoice_url: string;

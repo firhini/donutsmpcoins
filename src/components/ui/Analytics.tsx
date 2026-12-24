@@ -90,7 +90,7 @@ export function Analytics() {
         <div className="consent-text">
           <strong id="consent-title">Cookies okay?</strong>
           <span>
-            With your OK we keep an ID on your device and use Google Analytics to see which deals players like. Never sold – saying no changes nothing.{' '}
+            With your OK we store an ID and use Google Analytics to see which deals work.{' '}
             <Link to="/privacy">Privacy</Link>
           </span>
         </div>

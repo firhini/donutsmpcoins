@@ -509,6 +509,20 @@ function PaymentPanel({ order, onChange }: { order: PublicOrder; onChange: () =>
         </div>
       )}
 
+      {p.type === 'stripe' && !!p.providerId && (
+        <div className="alert alert-info od-declined">
+          <Icon name="info" size={18} />
+          <div>
+            <strong>Payment did not go through?</strong> You were not charged for a declined payment. Try again with Apple Pay, Google Pay, Link or a different card – banks often block a first
+            online payment. If the card is not yours, ask its owner first. Still stuck? Send us the order ID on{' '}
+            <a href={config.discordInvite} target="_blank" rel="noreferrer" className="link">
+              Discord
+            </a>
+            .
+          </div>
+        </div>
+      )}
+
       {p.type === 'manual' && (
         <>
           <div className="od-kvs">

@@ -8,6 +8,7 @@ import type { Handler, Route } from '../lib/http';
 import { HttpError, getIp, hashIp, json, optionalString, readJson, requireString, requireUsername } from '../lib/http';
 import { rateLimit } from '../lib/ratelimit';
 import { checkPassword, issueToken, requireAdmin } from '../lib/auth';
+import { overdueOrders } from '../lib/overdue';
 import { getOrder, listOrderIndex, pushTimeline, saveOrder, setOrderStatus } from '../lib/orders';
 import { getFullCatalog, getOverrides, saveOverrides } from '../lib/catalog';
 import { getSettings, integrations, saveSettings } from '../lib/settings';
@@ -364,6 +365,7 @@ export const routes: Route[] = [
       pendingReviews: stats.pending,
       activeGiveaways: giveaways.filter((g) => isLive(g)).length,
       totalOrders: idx.length,
+      overdue: overdueOrders(idx),
       integrations: integrations(),
     });
   }),

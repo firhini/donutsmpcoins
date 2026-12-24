@@ -60,10 +60,10 @@ export default function MoneyLanding() {
       title={`${server} money without the grind`}
       seoTitle={`Buy ${server} Money – Prices from ${fmt(bestRate)} per 1M | ${config.storeName}`}
       description={`${server} money from ${fmt(bestRate)} per million with bulk discounts. Delivered to your in-game balance with /pay by real staff, usually within minutes.`}
-      lead={`From ${fmt(bestRate)} per million. Pick a pack, pay, and a real person /pays it to your balance – usually before you finish your next AFK session.`}
+      lead={`From ${fmt(bestRate)} per million. A real person sends it to your balance with /pay.`}
       crumbs={[{ label: `${server} money` }]}
       toc={TOC}
-      cta={<QuickBuy title="Pick a pack – checkout takes a minute" source="money-landing" />}
+      cta={<QuickBuy title="Pick a pack" source="money-landing" />}
     >
       <p>
         Money is the thing that gets you going on {server}: spawners from other players, gear on the auction house, buy orders, bounties, the occasional ransom. Grinding it takes days; buying it takes minutes. This page shows

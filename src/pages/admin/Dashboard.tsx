@@ -35,7 +35,10 @@ export default function Dashboard() {
   const needs = useAdminQuery(async () => {
     const [awaiting, paid] = await Promise.all([listOrders({ status: 'awaiting_payment' }), listOrders({ status: 'paid' })]);
     const reported = awaiting.orders.filter((o) => o.paymentStatus === 'pending_review');
-    return [...reported, ...paid.orders].slice(0, 8);
+    // customers who paid come first (oldest on top), free spin prizes after them
+    const bought = paid.orders.filter((o) => o.totalCents > 0).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    const prizes = paid.orders.filter((o) => o.totalCents <= 0);
+    return [...reported, ...bought, ...prizes].slice(0, 12);
   }, []);
 
   const today = useAdminQuery(() => getAnalytics(1), []);
@@ -70,6 +73,28 @@ export default function Dashboard() {
           <Icon name="refresh" size={14} /> Refresh
         </button>
       </PageHead>
+
+      {(d?.overdue.length ?? 0) > 0 && (
+        <div className="alert alert-danger adm-overdue" role="alert">
+          <Icon name="warning" size={20} />
+          <div>
+            <strong>
+              {d!.overdue.length} customer{d!.overdue.length === 1 ? '' : 's'} paid {usd(d!.overdue.reduce((n, o) => n + o.totalCents, 0))} and still wait{d!.overdue.length === 1 ? 's' : ''} for delivery.
+            </strong>{' '}
+            Deliver or refund these first, then set the status to “Delivered”.
+            <ul className="adm-overdue-list">
+              {d!.overdue.map((o) => (
+                <li key={o.id}>
+                  <Link to={`/admin/orders/${o.id}`} className="link">
+                    {o.username}
+                  </Link>{' '}
+                  – {usd(o.totalCents)} – {o.itemsSummary} – <strong>{relativeTime(o.createdAt)}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       <div className="adm-tiles" aria-busy={loading}>
         <Tile label="Awaiting payment" icon="clock" tone="gold" value={num(d?.counts.awaiting)} to="/admin/orders?status=awaiting_payment" sub="not paid yet" />

@@ -30,6 +30,17 @@ async function limitPaymentStarts(req: Request, context: Parameters<Route['handl
   await rateLimit(`pay:${hashIp(getIp(req, context))}`, 20, 600);
 }
 
+/** Leave a trace on the order when the payment page could not be opened – otherwise a lost sale looks like a customer who walked away. */
+async function notePaymentFailure(order: Order, what: string, err: unknown): Promise<void> {
+  try {
+    pushTimeline(order, 'note', `${what} could not be opened – please try again.`);
+    order.adminNote = [order.adminNote, `${what} failed: ${String((err as Error)?.message ?? err).slice(0, 200)}`].filter(Boolean).join('\n').slice(0, 2000);
+    await saveOrder(order);
+  } catch (e) {
+    console.warn('[payments] could not log failure', (e as Error).message);
+  }
+}
+
 function usd(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
@@ -101,6 +112,7 @@ export const routes: Route[] = [
         if (order.payment.providerId !== session.id) await attachProvider(order, session.id, session.url, 'Stripe Checkout started');
         return json({ url: session.url, sessionId: session.id });
       } catch (err) {
+        await notePaymentFailure(order, 'Card checkout', err);
         throw toHttpError(err, 'Stripe');
       }
     },
@@ -242,6 +254,7 @@ export const routes: Route[] = [
         await attachProvider(order, invoice.id, invoice.invoice_url, 'NOWPayments invoice created');
         return json({ url: invoice.invoice_url, invoiceId: invoice.id });
       } catch (err) {
+        await notePaymentFailure(order, 'Crypto invoice', err);
         throw toHttpError(err, 'NOWPayments');
       }
     },
