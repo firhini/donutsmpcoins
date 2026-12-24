@@ -1,3 +1,4 @@
+import { MC_USERNAME_RE } from '../../shared/mcName';
 import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { CreditAccount } from '../../shared/types';
@@ -10,7 +11,7 @@ import { Avatar, ErrorBlock, PageHead, Panel } from '../../components/admin/Bits
 import { Field, MoneyInput, SelectInput, TextInput } from '../../components/admin/Field';
 import { formatDate, usd } from '../../components/admin/adminUtils';
 
-const MC_RE = /^[A-Za-z0-9_]{3,16}$/;
+const MC_RE = MC_USERNAME_RE;
 
 export default function Credit() {
   const { toast } = useToast();

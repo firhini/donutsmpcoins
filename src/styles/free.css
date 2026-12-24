@@ -1511,3 +1511,17 @@
   margin-top: 2px;
   color: var(--gold-400);
 }
+
+.spin-invite {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  background: var(--bg-3);
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+}
+.spin-invite strong {
+  color: var(--text-1);
+}

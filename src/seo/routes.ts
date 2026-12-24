@@ -28,6 +28,7 @@ export function seoRoutes(live?: { products?: Product[]; categories?: Category[]
     ...prods.filter((p) => !p.hidden).map((p) => ({ path: `/product/${p.slug}`, page: 'src/pages/ProductPage.tsx', changefreq: 'weekly' as const, priority: 0.7 })),
     { path: '/donutsmp-money', page: 'src/pages/landing/MoneyLanding.tsx', changefreq: 'weekly', priority: 0.9 },
     { path: '/donutsmp-spawners', page: 'src/pages/landing/SpawnersLanding.tsx', changefreq: 'weekly', priority: 0.9 },
+    { path: '/donutsmp-money-calculator', page: 'src/pages/landing/CalculatorLanding.tsx', changefreq: 'weekly', priority: 0.9 },
     { path: '/donutsmp-irl-trade', page: 'src/pages/landing/IrlTradeLanding.tsx', changefreq: 'monthly', priority: 0.8 },
     ...landingCopy.map((l) => ({ path: `/${l.slug}`, page: 'src/pages/LandingPage.tsx', changefreq: 'monthly' as const, priority: 0.8 })),
     { path: '/guides', page: 'src/pages/Guides.tsx', changefreq: 'weekly', priority: 0.8 },

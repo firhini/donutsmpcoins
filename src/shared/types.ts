@@ -394,6 +394,8 @@ export interface SpinResult {
   creditCents?: number;
   /** extra spins this player still has */
   bonusSpins?: number;
+  /** first spin through a friend's link: both players got an extra spin */
+  invited?: boolean;
 }
 
 export interface SpinStatus {

@@ -1,3 +1,4 @@
+import { MC_USERNAME_RE } from '../shared/mcName';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { AccountSummary, OrderStatus } from '../shared/types';
@@ -19,7 +20,7 @@ const STATUS_LABEL: Record<OrderStatus, { text: string; cls: string }> = {
   refunded: { text: 'Refunded', cls: 'badge-violet' },
 };
 
-const MC_RE = /^[A-Za-z0-9_]{3,16}$/;
+const MC_RE = MC_USERNAME_RE;
 
 export default function Account() {
   const auth = useAuth();

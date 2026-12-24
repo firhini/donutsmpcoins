@@ -1,3 +1,4 @@
+import { InviteBox, InviteButton } from '../components/free/InviteBox';
 import { SpinOffer } from '../components/free/SpinOffer';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -59,7 +60,7 @@ export default function Page() {
   const { config, fmt } = useStore();
   const auth = useAuth();
   const [guildBusy, setGuildBusy] = useState(false);
-  const { setDiscountCode } = useCart();
+  const { setDiscountCode, referralCode } = useCart();
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -147,7 +148,7 @@ export default function Page() {
     setRot(base - 14);
     const started = Date.now();
     try {
-      const res = await apiPost<SpinResult>('/spin', { deviceId: getDeviceId(), username: username.trim() || undefined });
+      const res = await apiPost<SpinResult>('/spin', { deviceId: getDeviceId(), username: username.trim() || undefined, invitedBy: referralCode || undefined });
       await sleep(Math.max(0, 480 - (Date.now() - started)));
       // which segment to land on
       let idx = Number.isInteger(res.index) ? res.index : -1;
@@ -197,7 +198,7 @@ export default function Page() {
       setConfetti(true);
       window.setTimeout(() => setConfetti(false), 300);
       playWin();
-      toast(`You won ${res.prize.label}!`, 'gold');
+      toast(res.invited ? `You won ${res.prize.label} – and an extra spin for you and ${referralCode}!` : `You won ${res.prize.label}!`, 'gold');
     } else {
       playMiss();
     }
@@ -220,7 +221,7 @@ export default function Page() {
     setStatus((s) => (s ? { ...s, canSpin: (res.bonusSpins ?? 0) > 0, bonusSpins: res.bonusSpins ?? 0, nextSpinAt: res.nextSpinAt } : s));
     // allow the wheel to be interactive again (it stays locked by canSpin)
     window.setTimeout(() => setPhase('idle'), 50);
-  }, [toast, username]);
+  }, [toast, username, referralCode]);
 
   const onCooldownDone = useCallback(() => {
     setStatus((s) => (s ? { ...s, canSpin: true, nextSpinAt: undefined } : s));
@@ -251,6 +252,7 @@ export default function Page() {
   };
 
   const spinMin = config.spinBonusMinCents ?? 0;
+  const invitedBy = referralCode && !last && referralCode.toLowerCase() !== username.trim().toLowerCase() ? referralCode : '';
   const lastGlyph: PrizeGlyph = last ? (last.glyph ?? prizeGlyph({ type: last.type, label: last.label })) : 'nothing';
 
   return (
@@ -274,6 +276,14 @@ export default function Page() {
           <Wheel prizes={prizes} rotation={rotation} spinning={phase === 'spinning'} windup={phase === 'windup'} disabled={!canSpin} onSpin={spin} onSpinEnd={onSpinEnd} onTick={playTick} />
 
           <div className="spin-controls">
+            {invitedBy && (
+              <div className="alert alert-success" role="status">
+                <Icon name="gift" size={18} />
+                <span>
+                  <strong>{invitedBy} invited you.</strong> New here? Your first spin gives both of you an extra one.
+                </span>
+              </div>
+            )}
             {enabled && (
               <UsernameInput
                 value={username}
@@ -382,6 +392,7 @@ export default function Page() {
                     </span>
                   </p>
                 )}
+                <InviteBox username={username} />
                 <SpinOffer source="spin-cooldown" />
               </>
             )}
@@ -543,9 +554,7 @@ export default function Page() {
                   <Icon name="cart" size={16} /> Browse the shop
                 </button>
               )}
-              <button type="button" className="btn btn-ghost" onClick={() => setModalOpen(false)}>
-                Close
-              </button>
+              <InviteButton username={username} prize={result.prize.type === 'nothing' ? undefined : result.prize.label} />
             </div>
             <span className="spin-result-meta">
               Next spin in <Countdown to={result.nextSpinAt} />

@@ -1,3 +1,4 @@
+import { MC_USERNAME_RE } from '../shared/mcName';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { gaEvent, track } from '../lib/track';
 import type { CartLineInput, Product, Quote } from '../shared/types';
@@ -70,7 +71,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const u = new URL(window.location.href);
       const ref = u.searchParams.get('ref');
-      if (ref && /^[A-Za-z0-9_]{3,16}$/.test(ref)) {
+      if (ref && MC_USERNAME_RE.test(ref)) {
         setReferralCodeState(ref);
         storageSet('dc_referral', ref);
       }

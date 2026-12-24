@@ -13,6 +13,7 @@ const Shop = lazyPage(() => import('./pages/Shop'));
 const ProductPage = lazyPage(() => import('./pages/ProductPage'));
 const MoneyLanding = lazyPage(() => import('./pages/landing/MoneyLanding'));
 const SpawnersLanding = lazyPage(() => import('./pages/landing/SpawnersLanding'));
+const CalculatorLanding = lazyPage(() => import('./pages/landing/CalculatorLanding'));
 const IrlTradeLanding = lazyPage(() => import('./pages/landing/IrlTradeLanding'));
 const Faq = lazyPage(() => import('./pages/Faq'));
 const Terms = lazyPage(() => import('./pages/legal/Terms'));
@@ -50,6 +51,7 @@ const PAGES: [path: string, page: PreloadablePage][] = [
   ['/donutsmp-money', MoneyLanding],
   ['/donutsmp-spawners', SpawnersLanding],
   ['/donutsmp-irl-trade', IrlTradeLanding],
+  ['/donutsmp-money-calculator', CalculatorLanding],
   ['/guides', Guides],
   ['/guides/:slug', GuidePage],
   ['/wiki', Wiki],

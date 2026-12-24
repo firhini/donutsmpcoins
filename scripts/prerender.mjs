@@ -5,6 +5,7 @@
  *
  * Runs after `vite build` (client → dist/) and `vite build --ssr` (→ dist-ssr/).
  */
+import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -103,6 +104,8 @@ function buildPage(appHtml, title, headTags, assets, routePath) {
 const routes = seoRoutes(initial.catalog);
 let ok = 0;
 const sitemap = [];
+// path → hash of title, meta tags and page content (not of asset file names), for netlify/lib/indexNow.ts
+const pageHashes = {};
 for (const r of routes) {
   try {
     const { html, title, headTags, status } = await render(r.path, initial);
@@ -116,7 +119,10 @@ for (const r of routes) {
     await fs.mkdir(path.dirname(file), { recursive: true });
     await fs.writeFile(file, page, 'utf8');
     ok++;
-    if (r.sitemap !== false && status === 200) sitemap.push(r);
+    if (r.sitemap !== false && status === 200) {
+      sitemap.push(r);
+      pageHashes[r.path] = createHash('sha256').update(title + headTags + html).digest('hex').slice(0, 16);
+    }
     if (html.length < 500) console.warn(`[prerender] ${r.path}: suspiciously small output (${html.length} chars)`);
     if (/<!--\$\?-->|<div hidden id="S:|\$RC\(/.test(html)) {
       console.error(`[prerender] ${r.path}: output contains an unresolved Suspense boundary (streaming markup) – content would be hidden for crawlers`);
@@ -135,6 +141,7 @@ const urlset = sitemap
   .map((r) => `  <url>\n    <loc>${SITE_URL}${r.path}</loc>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority.toFixed(1)}</priority>\n  </url>`)
   .join('\n');
 await fs.writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlset}\n</urlset>\n`, 'utf8');
+await fs.writeFile(path.join(DIST, 'indexnow.json'), JSON.stringify(pageHashes), 'utf8');
 await fs.writeFile(
   path.join(DIST, 'robots.txt'),
   [

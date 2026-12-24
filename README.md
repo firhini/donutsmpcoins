@@ -27,6 +27,7 @@ in dem du Bestellungen abarbeitest. Gebaut für **Netlify** (kostenloser Plan re
   (Server entscheidet das Ergebnis, Cooldown per IP + Gerät, max. 1 Gratis-Item pro Minecraft-Name pro Woche)
 - **Bonus-Event** (zeitlich begrenzt, z. B. Winter-Bonus +30 % für alle) und **Stammkunden-Bonus** (+10 % ab der zweiten Geld-Bestellung). Es zählt immer der höchste Bonus; Codes über 10 % ersetzen ihn.
 - **Erstkauf-Bonus**: +25 % Gratis-Millionen auf die erste bezahlte Geld-Bestellung eines Spielers (Admin → Einstellungen → Referral & rewards). Wird als eigene 0-$-Zeile an die Bestellung gehängt und ist im `/pay`-Betrag enthalten.
+- **Freunde einladen**: Dreht ein neuer Spieler zum ersten Mal über `/spin?ref=NAME`, bekommen beide einen Extra-Dreh (max. 5 pro Woche und Einlader, jedes Konto und jeder Minecraft-Name zählt einmal).
 - **Extra-Dreh**: jede bezahlte Bestellung ab 5 $ schenkt dem Spieler sofort einen weiteren Dreh (Admin → Einstellungen → Glücksrad, 0 = aus). Nach jedem Gewinn zeigt das Rad passende Geldpakete, in denen Code oder Guthaben schon abgezogen sind.
 - Willkommens-Gutschein, Gutschein-Codes (Prozent/Fix, Mindestbestellwert, Nutzungen, Ablauf, an Spieler gebunden)
 - **Referral**: Freund bekommt 5 % Rabatt, du bekommst 5 % des Bestellwerts als Store-Guthaben

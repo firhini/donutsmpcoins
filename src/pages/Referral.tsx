@@ -31,8 +31,9 @@ export default function Page() {
   const name = username.trim();
 
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const link = valid ? `${origin}/?ref=${encodeURIComponent(name)}` : '';
-  const shareText = useMemo(() => `Get ${ref.friendPercent}% off ${config.serverName} money, spawners & mystery boxes at ${config.storeName}: ${link}`, [ref.friendPercent, config.serverName, config.storeName, link]);
+  // the free wheel is the easiest thing to send a friend; the discount works on every page
+  const link = valid ? `${origin}/spin?ref=${encodeURIComponent(name)}` : '';
+  const shareText = useMemo(() => `Free ${config.serverName} spin every day, plus ${ref.friendPercent}% off money, spawners & mystery boxes at ${config.storeName}: ${link}`, [ref.friendPercent, config.serverName, config.storeName, link]);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   // fetch stats when the username is valid (debounced)

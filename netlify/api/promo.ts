@@ -8,6 +8,7 @@
 import type { Coupon, SiteSettings, SpinPrize, SpinResult, SpinStatus } from '../../src/shared/types';
 import type { Route } from '../lib/http';
 import { countBonusSpins, takeBonusSpin } from '../lib/bonusSpins';
+import { rewardInvite } from '../lib/invites';
 import { HttpError, getIp, hashIp, json, nowIso, readJson, requireString, requireUsername } from '../lib/http';
 import { rateLimit } from '../lib/ratelimit';
 import { kvGet, kvSet, kvUpdate } from '../lib/store';
@@ -332,7 +333,7 @@ export const routes: Route[] = [
     method: 'POST',
     path: '/spin',
     handler: async ({ req, context }) => {
-      const body = await readJson<{ deviceId?: unknown; username?: unknown }>(req);
+      const body = await readJson<{ deviceId?: unknown; username?: unknown; invitedBy?: unknown }>(req);
       const deviceId = cleanDeviceId(body.deviceId);
       if (typeof body.deviceId !== 'string' || !body.deviceId.trim()) throw new HttpError(400, 'deviceId is required', 'validation');
       let username = optionalUsername(body.username);
@@ -388,7 +389,11 @@ export const routes: Route[] = [
         });
       }
 
+      // came through a friend's link: both get an extra spin (only a regular spin counts)
+      const invited = !blockedUntil && typeof body.invitedBy === 'string' ? await rewardInvite({ inviter: body.invitedBy, username, user }).catch(() => false) : false;
+
       const result: PublicSpinResult = {
+        invited: invited || undefined,
         prize: granted.prize,
         index,
         code: granted.code,
@@ -396,7 +401,7 @@ export const routes: Route[] = [
         nextSpinAt,
         orderId: granted.orderId,
         creditCents: granted.creditCents,
-        bonusSpins: bonusLeft ?? (username ? await countBonusSpins(username).catch(() => 0) : 0),
+        bonusSpins: (invited ? null : bonusLeft) ?? (username ? await countBonusSpins(username).catch(() => 0) : 0),
       };
       return json(result);
     },

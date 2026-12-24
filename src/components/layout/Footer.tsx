@@ -52,6 +52,7 @@ export function Footer() {
               <li><Link to="/faq">FAQ</Link></li>
               <li><Link to="/guides">Guides</Link></li>
               <li><Link to="/wiki">DonutSMP Wiki</Link></li>
+              <li><Link to="/donutsmp-money-calculator">Money calculator</Link></li>
               <li><Link to="/donutsmp-money-prices">Money price guide</Link></li>
               <li><Link to="/reviews">Customer reviews</Link></li>
               <li><Link to="/donutsmp-irl-trade">DonutSMP IRL trading guide</Link></li>

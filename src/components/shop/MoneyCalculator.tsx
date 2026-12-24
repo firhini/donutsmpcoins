@@ -37,7 +37,10 @@ export function MoneyCalculator({ initial = 100, title = 'Money calculator' }: {
   const [added, setAdded] = useState(false);
 
   if (!product) return null;
-  const line = linePrice(product, millions);
+  const flexible = linePrice(product, millions);
+  // round amounts exist as fixed packs that cost less – quote and sell those
+  const pack = products.find((p) => p.kind === 'money' && p.id !== product.id && p.moneyMillions === millions && !p.hidden && p.priceCents < flexible.totalCents);
+  const line = pack ? { ...flexible, totalCents: pack.priceCents, unitCents: pack.priceCents / millions, savingsCents: Math.max(0, millions * product.priceCents - pack.priceCents), bulk: true } : flexible;
   const table = bulkTable(product);
   const nextTier = table.find((t) => t.minQty > millions);
   const tier = spendingTierFor(line.totalCents, config.spendingTiers);
@@ -167,7 +170,8 @@ export function MoneyCalculator({ initial = 100, title = 'Money calculator' }: {
           type="button"
           className={`btn btn-lg btn-block ${added ? 'btn-success' : 'btn-primary'}`}
           onClick={() => {
-            add(product.id, line.qty);
+            if (pack) add(pack.id, 1);
+            else add(product.id, line.qty);
             setAdded(true);
           }}
         >

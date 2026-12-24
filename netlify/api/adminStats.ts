@@ -14,6 +14,7 @@ import { getDays, getSession, recentSessions, sourceLabel, type Session } from '
 import { listOrderIndex } from '../lib/orders';
 import { kvGet, kvList } from '../lib/store';
 import { getCredit } from '../lib/credit';
+import { indexNowState } from '../lib/indexNow';
 import { avatarUrl, isGoogleId } from '../lib/users';
 import { getStripe, stripeConfigured } from '../lib/payments/stripe';
 
@@ -132,6 +133,7 @@ export const routes: Route[] = [
       balanceTransactions: txns.data.map((t) => ({ created: iso(t.created), availableOn: iso(t.available_on), status: t.status, type: t.type, amount: t.amount, fee: t.fee, net: t.net, currency: t.currency })),
     });
   }),
+  admin('GET', '/admin/indexnow', async () => json(await indexNowState())),
   admin('GET', '/admin/analytics', async ({ url }) => {
     const days = Math.max(1, Math.min(90, Number.parseInt(url.searchParams.get('days') ?? '14', 10) || 14));
     const [stats, idx, users] = await Promise.all([getDays(days), listOrderIndex(), loadUsers()]);
