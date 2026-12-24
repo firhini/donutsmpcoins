@@ -1443,3 +1443,71 @@
 .spin-gate > svg {
   color: #8b97ff;
 }
+
+/* money packs right after a spin */
+.spin-offer {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--gold-400);
+  border-radius: 8px;
+  background: #1d1a10;
+  text-align: left;
+}
+.spin-offer-title {
+  display: block;
+  margin-bottom: 8px;
+}
+.spin-offer-list {
+  display: grid;
+  gap: 6px;
+}
+.spin-offer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text-1);
+  background: var(--bg-3);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.spin-offer-item:hover {
+  border-color: var(--gold-400);
+}
+.spin-offer-amount {
+  font-weight: 800;
+}
+.spin-offer-amount em {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--mint-400);
+}
+.spin-offer-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.spin-offer-price s {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+.spin-offer-price b {
+  color: var(--gold-400);
+}
+.spin-more {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+.spin-more svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold-400);
+}

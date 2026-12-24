@@ -1,4 +1,5 @@
 import type { Order, OrderIndexEntry, OrderStatus, PublicOrder, TimelineEntry } from '../../src/shared/types';
+import { grantBonusSpin } from './bonusSpins';
 import { releaseDeal } from './dailyDeal';
 import { kvGet, kvSet, kvUpdate } from './store';
 import { nowIso } from './http';
@@ -147,6 +148,21 @@ export async function setOrderStatus(o: Order, status: OrderStatus, note?: strin
     throw err;
   }
   await updateIndex(o);
+
+  // extra wheel spin for paying customers, once per order
+  if (status === 'paid' && !o.bonusSpinGranted && o.totalCents > 0) {
+    try {
+      const { spin } = await getSettings();
+      const min = spin.bonusSpinMinCents ?? 0;
+      if (spin.enabled && min > 0 && o.totalCents >= min) {
+        o.bonusSpinGranted = true;
+        await saveOrder(o); // flag first: a crash may lose one spin but can never hand out two
+        await grantBonusSpin(o.username);
+      }
+    } catch (err) {
+      console.warn('[orders] bonus spin failed', err);
+    }
+  }
 
   if (status === 'paid' && o.referralCode && !o.referralRewarded) {
     try {

@@ -134,6 +134,7 @@ export const defaultSettings: SiteSettings = {
     requireUsername: true,
     requireLogin: true,
     requireGuild: false,
+    bonusSpinMinCents: 500,
     prizes: [
       // every segment wins something – no "try again"
       { id: 'c5', label: '5% OFF', type: 'coupon', percent: 5, weight: 20, color: '#3b82f6', validDays: 7 },

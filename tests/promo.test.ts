@@ -323,3 +323,33 @@ describe('GET /credit and GET /referral', () => {
     expect((await get('/referral')).status).toBe(400);
   });
 });
+
+describe('extra spins for paid orders', () => {
+  it('a paid order from $5 gives exactly one spin that skips the cooldown', async () => {
+    const ip = freshIp();
+    const deviceId = freshDevice();
+    expect((await spin('BuyerKid', { ip, deviceId })).status).toBe(200);
+    expect((await spin('BuyerKid', { ip, deviceId })).status).toBe(429);
+
+    const place = async (qty: number) => (await post<{ order: PublicOrder }>('/orders', orderBody({ username: 'BuyerKid', items: [{ productId: 'money-1m', qty }] }), { ip: freshIp() })).data.order;
+    const small = await place(100);
+    const big = await place(400);
+    expect(big.totalCents).toBeGreaterThanOrEqual(500);
+    await lib.orders.setOrderStatus((await lib.orders.getOrder(small.id))!, 'paid', 'test');
+    expect((await spin('BuyerKid', { ip, deviceId })).status, 'orders below the minimum earn nothing').toBe(429);
+
+    await lib.orders.setOrderStatus((await lib.orders.getOrder(big.id))!, 'paid', 'test');
+    expect((await lib.orders.getOrder(big.id))!.bonusSpinGranted).toBe(true);
+    const status = await get<SpinStatus>(`/spin/status?deviceId=${deviceId}&username=buyerkid`, { ip });
+    expect(status.data).toMatchObject({ canSpin: true, bonusSpins: 1 });
+
+    const extra = await spin('BuyerKid', { ip, deviceId });
+    expect(extra.status, JSON.stringify(extra.data)).toBe(200);
+    expect(extra.data.bonusSpins).toBe(0);
+    expect((await spin('BuyerKid', { ip, deviceId })).status).toBe(429);
+
+    // later status changes never hand out another one
+    await lib.orders.setOrderStatus((await lib.orders.getOrder(big.id))!, 'delivered', 'test');
+    expect((await spin('BuyerKid', { ip, deviceId })).status).toBe(429);
+  });
+});

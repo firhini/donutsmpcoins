@@ -2889,3 +2889,11 @@
   padding: 7px 12px;
   border-radius: 6px;
 }
+
+.cashback-row.is-earned {
+  color: var(--mint-400);
+}
+.od-spin {
+  margin-bottom: 16px;
+  color: var(--text-1);
+}

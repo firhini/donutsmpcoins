@@ -48,6 +48,7 @@ export function OrderSummary({
   const { fmt, currency, config, productById } = useStore();
   const fee = feeFor(quote.totalCents, feePercent);
   const total = quote.totalCents + fee;
+  const spinMin = config.spinBonusMinCents ?? 0;
   const savings = quote.saleDiscountCents + quote.tierDiscountCents + quote.couponDiscountCents + quote.referralDiscountCents;
   const saleLabel = config.sale?.label?.trim() || 'Sale';
 
@@ -112,6 +113,11 @@ export function OrderSummary({
       {config.cashback?.enabled && config.cashback.percent > 0 && total > 0 && (
         <div className="cashback-row">
           <Icon name="coin" size={14} /> +{fmt(Math.round((total * config.cashback.percent) / 100))} cashback as store credit after delivery
+        </div>
+      )}
+      {spinMin > 0 && total > 0 && (total >= spinMin || spinMin - total <= 350) && (
+        <div className={`cashback-row ${total >= spinMin ? 'is-earned' : ''}`}>
+          <Icon name="spin" size={14} /> {total >= spinMin ? 'Includes 1 extra free spin on the prize wheel' : `Add ${fmt(spinMin - total)} to get an extra free spin`}
         </div>
       )}
       {savings > 0 && (

@@ -29,6 +29,7 @@ export function SpinSection({ settings, onSave }: { settings: SiteSettings; onSa
         spin: {
           enabled: d.enabled,
           cooldownHours: Math.max(1, Math.round(d.cooldownHours || 24)),
+          bonusSpinMinCents: Math.max(0, Math.round(d.bonusSpinMinCents ?? 0)),
           requireUsername: d.requireUsername,
           requireLogin: d.requireLogin,
           requireGuild: d.requireGuild,
@@ -67,6 +68,9 @@ export function SpinSection({ settings, onSave }: { settings: SiteSettings; onSa
               </div>
               <Field label="Cooldown (hours)" hint="Per device and IP" htmlFor="sp-cd">
                 <NumberInput id="sp-cd" value={d.cooldownHours} onChange={(v) => set({ ...d, cooldownHours: v ?? 24 })} min={1} max={168} step={1} allowEmpty={false} />
+              </Field>
+              <Field label="Extra spin from" hint="A paid order of at least this total earns one more spin right away (0 = off)" htmlFor="sp-bonus">
+                <MoneyInput id="sp-bonus" valueCents={d.bonusSpinMinCents ?? 0} onChange={(v) => set({ ...d, bonusSpinMinCents: v ?? 0 })} />
               </Field>
             </div>
 

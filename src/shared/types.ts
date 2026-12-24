@@ -258,6 +258,8 @@ export interface Order {
   /** store credit given back after delivery (settings.cashback) */
   cashbackCents?: number;
   cashbackReversed?: boolean;
+  /** this order earned the player an extra wheel spin */
+  bonusSpinGranted?: boolean;
   /** applied store credit was returned (cancel/refund) */
   creditRestored?: boolean;
   /** reserved stock was given back (cancel/refund) */
@@ -390,6 +392,8 @@ export interface SpinResult {
   /** for free items: created order id (needs username) */
   orderId?: string;
   creditCents?: number;
+  /** extra spins this player still has */
+  bonusSpins?: number;
 }
 
 export interface SpinStatus {
@@ -403,6 +407,8 @@ export interface SpinStatus {
   loggedIn?: boolean;
   guildRequired?: boolean;
   inGuild?: boolean;
+  /** extra spins earned with paid orders */
+  bonusSpins?: number;
 }
 
 // ───────────────────────── Discord accounts ─────────────────────────
@@ -541,6 +547,8 @@ export interface SiteSettings {
     requireLogin: boolean;
     /** players must be a member of your Discord server (needs DISCORD_GUILD_ID) */
     requireGuild: boolean;
+    /** every paid order from this total earns one extra spin (0 = off) */
+    bonusSpinMinCents?: number;
   };
   referral: { enabled: boolean; friendPercent: number; referrerPercent: number };
   /** % of every paid order given back as store credit once it is delivered */
@@ -590,6 +598,8 @@ export interface PublicConfig {
   spinCooldownHours: number;
   spinRequireLogin: boolean;
   spinRequireGuild: boolean;
+  /** paid orders from this total earn an extra spin (0 = off) */
+  spinBonusMinCents?: number;
   referral: SiteSettings['referral'];
   cashback: SiteSettings['cashback'];
   dailyDeal: DailyDealSettings;

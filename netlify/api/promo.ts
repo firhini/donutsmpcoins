@@ -7,6 +7,7 @@
  */
 import type { Coupon, SiteSettings, SpinPrize, SpinResult, SpinStatus } from '../../src/shared/types';
 import type { Route } from '../lib/http';
+import { countBonusSpins, takeBonusSpin } from '../lib/bonusSpins';
 import { HttpError, getIp, hashIp, json, nowIso, readJson, requireString, requireUsername } from '../lib/http';
 import { rateLimit } from '../lib/ratelimit';
 import { kvGet, kvSet, kvUpdate } from '../lib/store';
@@ -308,9 +309,13 @@ export const routes: Route[] = [
       const gate = spinGate(settings);
       const user = gate.oauth ? await currentUser(req) : null;
       const cd = settings.spin.enabled ? await cooldown(ipHash, deviceId, settings.spin.cooldownHours, user?.id) : { canSpin: false };
+      const queryName = url.searchParams.get('username')?.trim();
+      const spinName = user?.mcUsername ?? (!gate.oauth && queryName && queryName.length <= 20 ? queryName : undefined);
+      const bonusSpins = settings.spin.enabled && spinName ? await countBonusSpins(spinName).catch(() => 0) : 0;
       const status: SpinStatus = {
         enabled: settings.spin.enabled,
-        canSpin: settings.spin.enabled && cd.canSpin && (!gate.loginRequired || !!user) && (!gate.guildRequired || !!user?.inGuild),
+        bonusSpins,
+        canSpin: settings.spin.enabled && (cd.canSpin || bonusSpins > 0) && (!gate.loginRequired || !!user) && (!gate.guildRequired || !!user?.inGuild),
         nextSpinAt: cd.nextSpinAt,
         prizes: settings.spin.prizes.map(stripWeight),
         cooldownHours: settings.spin.cooldownHours,
@@ -354,10 +359,12 @@ export const routes: Route[] = [
       // cannot all pass the cooldown, and a failure can never grant a re-roll
       const spunAt = new Date();
       const blockedUntil = await consumeSpin(ipHash, deviceId, settings.spin.cooldownHours, spunAt, user?.id);
-      if (blockedUntil) {
+      // extra spins from paid orders skip the cooldown (prizes always go to the name that earned them)
+      const bonusLeft = blockedUntil && username ? await takeBonusSpin(username) : null;
+      if (blockedUntil && bonusLeft === null) {
         return json({ error: 'You already spun – come back when the timer hits zero.', code: 'cooldown', nextSpinAt: blockedUntil, details: { nextSpinAt: blockedUntil } }, 429);
       }
-      const nextSpinAt = new Date(spunAt.getTime() + settings.spin.cooldownHours * 3600_000).toISOString();
+      const nextSpinAt = blockedUntil ?? new Date(spunAt.getTime() + settings.spin.cooldownHours * 3600_000).toISOString();
 
       const index = weightedIndex(prizes.map((p) => Math.max(0, Number(p.weight) || 0)));
       const prize = prizes[index];
@@ -389,6 +396,7 @@ export const routes: Route[] = [
         nextSpinAt,
         orderId: granted.orderId,
         creditCents: granted.creditCents,
+        bonusSpins: bonusLeft ?? (username ? await countBonusSpins(username).catch(() => 0) : 0),
       };
       return json(result);
     },

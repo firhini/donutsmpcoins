@@ -239,6 +239,15 @@ export default function Page() {
         </div>
       </header>
 
+      {order.bonusSpinGranted && PAID_OR_LATER.has(order.status) && (
+        <Link to="/spin" className="alert alert-success od-spin">
+          <Icon name="spin" size={18} />
+          <span>
+            <strong>You earned an extra free spin with this order.</strong> Log in as {order.username} and spin the wheel now →
+          </span>
+        </Link>
+      )}
+
       {(order.status === 'paid' || order.status === 'delivering') && <ClaimTicket orderId={order.id} username={order.username} required={!moneyOnly} />}
 
       <StatusTimeline status={order.status} paymentStatus={order.payment.status} timeline={order.timeline} />

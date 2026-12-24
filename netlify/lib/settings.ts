@@ -91,6 +91,7 @@ export function toPublicConfig(settings: SiteSettings): PublicConfig {
     spinEnabled: settings.spin.enabled,
     spinRequireUsername: settings.spin.requireUsername,
     spinCooldownHours: settings.spin.cooldownHours,
+    spinBonusMinCents: settings.spin.enabled ? settings.spin.bonusSpinMinCents : 0,
     spinRequireLogin: settings.spin.requireLogin && integrations().login,
     spinRequireGuild: settings.spin.requireGuild && integrations().discordOAuth && !!process.env.DISCORD_GUILD_ID,
     referral: settings.referral,

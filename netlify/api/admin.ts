@@ -209,6 +209,7 @@ function validateSettingsPatch(body: unknown): Partial<SiteSettings> {
     }
     if (spin.prizes.length > 24) throw new HttpError(400, 'A wheel can have at most 24 segments.', 'validation');
   }
+  if (isObj(spin) && spin.bonusSpinMinCents !== undefined) numField(spin, 'bonusSpinMinCents', 'Extra-spin minimum order', 0, 1_000_000, false, true);
   if (isObj(spin) && spin.cooldownHours !== undefined && (typeof spin.cooldownHours !== 'number' || spin.cooldownHours < 0 || spin.cooldownHours > 24 * 30)) {
     throw new HttpError(400, 'spin.cooldownHours must be between 0 and 720.', 'validation');
   }

@@ -1,3 +1,4 @@
+import { SpinOffer } from '../components/free/SpinOffer';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { SpinResult, SpinStatus } from '../shared/types';
@@ -216,7 +217,7 @@ export default function Page() {
     };
     storageSet(LAST_KEY, entry);
     setLast(entry);
-    setStatus((s) => (s ? { ...s, canSpin: false, nextSpinAt: res.nextSpinAt } : s));
+    setStatus((s) => (s ? { ...s, canSpin: (res.bonusSpins ?? 0) > 0, bonusSpins: res.bonusSpins ?? 0, nextSpinAt: res.nextSpinAt } : s));
     // allow the wheel to be interactive again (it stays locked by canSpin)
     window.setTimeout(() => setPhase('idle'), 50);
   }, [toast, username]);
@@ -249,6 +250,7 @@ export default function Page() {
     return 'No prize this time';
   };
 
+  const spinMin = config.spinBonusMinCents ?? 0;
   const lastGlyph: PrizeGlyph = last ? (last.glyph ?? prizeGlyph({ type: last.type, label: last.label })) : 'nothing';
 
   return (
@@ -364,10 +366,24 @@ export default function Page() {
                   </>
                 ) : (
                   <>
-                    <Icon name="spin" size={18} /> Spin the wheel – it&apos;s free
+                    <Icon name="spin" size={18} /> {status?.bonusSpins ? `Use your extra spin (${status.bonusSpins} left)` : 'Spin the wheel – it’s free'}
                   </>
                 )}
               </button>
+            )}
+
+            {coolingDown && !loginRequired && !guildRequired && (
+              <>
+                {spinMin > 0 && (
+                  <p className="spin-more">
+                    <Icon name="spin" size={16} />
+                    <span>
+                      <strong>Want to spin again now?</strong> Every order from {fmt(spinMin)} gives you an extra free spin right after payment.
+                    </span>
+                  </p>
+                )}
+                <SpinOffer source="spin-cooldown" />
+              </>
             )}
 
             <div className="row between wrap" style={{ gap: 8 }}>
@@ -422,6 +438,14 @@ export default function Page() {
                   <strong>Items are delivered in-game</strong> to your username
                 </span>
               </li>
+              {spinMin > 0 && (
+                <li>
+                  <Icon name="spin" size={16} />
+                  <span>
+                    <strong>Extra spin</strong> with every paid order from {fmt(spinMin)}
+                  </span>
+                </li>
+              )}
               <li>
                 <Icon name="ticket" size={16} />
                 <span>
@@ -502,21 +526,24 @@ export default function Page() {
               </div>
             )}
 
+            <SpinOffer prize={result.prize} code={result.code} creditCents={result.prize.type === 'credit' ? (result.creditCents ?? result.prize.creditCents ?? 0) : 0} source="spin-win" />
+
             <div className="spin-result-actions">
-              {result.orderId ? (
-                <Link to={`/order/${result.orderId}`} className="btn btn-primary" onClick={() => setModalOpen(false)}>
-                  View order <Icon name="arrowRight" size={16} />
-                </Link>
-              ) : result.prize.type !== 'nothing' ? (
-                <button type="button" className="btn btn-primary" onClick={() => shopWithCode(result.code)}>
-                  <Icon name="cart" size={16} /> Shop now
+              {(result.bonusSpins ?? 0) > 0 && (
+                <button type="button" className="btn btn-primary" onClick={() => setModalOpen(false)}>
+                  <Icon name="spin" size={16} /> Spin again ({result.bonusSpins})
                 </button>
-              ) : (
-                <Link to="/free" className="btn btn-primary" onClick={() => setModalOpen(false)}>
-                  <Icon name="gift" size={16} /> Other free stuff
-                </Link>
               )}
-              <button type="button" className="btn btn-secondary" onClick={() => setModalOpen(false)}>
+              {result.orderId ? (
+                <Link to={`/order/${result.orderId}`} className="btn btn-secondary" onClick={() => setModalOpen(false)}>
+                  View free order
+                </Link>
+              ) : (
+                <button type="button" className="btn btn-secondary" onClick={() => shopWithCode(result.code)}>
+                  <Icon name="cart" size={16} /> Browse the shop
+                </button>
+              )}
+              <button type="button" className="btn btn-ghost" onClick={() => setModalOpen(false)}>
                 Close
               </button>
             </div>
